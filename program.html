@@ -1,0 +1,3132 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sculpt & Core">
+<meta name="theme-color" content="#0f0a0d">
+<meta name="mobile-web-app-capable" content="yes">
+<title>3 Aylık Sculpt & Core Programı</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@400;600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0f0a0d;--surface:#1a1216;--surface2:#231a1f;--surface3:#2e2228;
+  --text:#f0e4e8;--text2:#b8a0aa;--text3:#8a707e;
+  --accent:#ff7b93;--accent2:#ffb088;--accentGlow:rgba(255,123,147,.15);
+  --coral:#ff8c7c;--coralBg:rgba(255,140,124,.08);--coralBorder:rgba(255,140,124,.25);
+  --orange:#ffb574;--orangeBg:rgba(255,181,116,.08);--orangeBorder:rgba(255,181,116,.25);
+  --rose:#ff5c8a;--roseBg:rgba(255,92,138,.08);--roseBorder:rgba(255,92,138,.25);
+  --pink:#ff6b9d;--pinkBg:rgba(255,107,157,.08);--pinkBorder:rgba(255,107,157,.25);
+  --green:#4ecdc4;--greenBg:rgba(78,205,196,.08);--greenBorder:rgba(78,205,196,.25);
+  --blue:#7c9dff;--blueBg:rgba(124,157,255,.08);--blueBorder:rgba(124,157,255,.25);
+  --purple:#c49bff;--purpleBg:rgba(196,155,255,.08);--purpleBorder:rgba(196,155,255,.25);
+  --border:#241a20;--radius:12px;
+}
+html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-overflow-scrolling:touch}
+body{
+  font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);
+  line-height:1.7;-webkit-font-smoothing:antialiased;
+}
+.container{max-width:900px;margin:0 auto;padding:0 24px}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;text-align:center;
+  background:radial-gradient(ellipse at 50% 0%,rgba(255,123,147,.12) 0%,transparent 60%),
+             radial-gradient(ellipse at 30% 80%,rgba(255,176,136,.06) 0%,transparent 50%),var(--bg);
+}
+.hero::before{
+  content:'';position:absolute;top:-200px;left:50%;transform:translateX(-50%);
+  width:800px;height:800px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,123,147,.06) 0%,transparent 70%);
+  animation:pulse 6s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.1)}}
+.hero-content{position:relative;z-index:1}
+.hero-tag{
+  display:inline-block;padding:6px 16px;border-radius:20px;font-size:13px;
+  font-weight:600;letter-spacing:2px;text-transform:uppercase;
+  background:var(--accentGlow);color:var(--accent);border:1px solid rgba(255,123,147,.2);
+  margin-bottom:24px;font-family:'JetBrains Mono',monospace;
+}
+.hero h1{
+  font-family:'Bebas Neue',sans-serif;font-size:clamp(56px,10vw,100px);
+  line-height:.95;letter-spacing:2px;color:#fff;margin-bottom:12px;
+}
+.hero h1 span{
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero-sub{font-size:18px;color:var(--text2);max-width:550px;margin:0 auto 40px}
+.profile-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:480px;margin:0 auto;
+}
+.profile-item{
+  background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 12px;
+}
+.profile-item .label{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:1px;font-family:'JetBrains Mono',monospace}
+.profile-item .value{font-size:20px;font-weight:700;color:#fff;margin-top:4px}
+
+/* ── NAV ── */
+.nav{
+  position:sticky;top:0;z-index:100;background:rgba(15,10,13,.85);
+  backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:12px 0;
+}
+.nav-inner{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.nav-inner::-webkit-scrollbar{display:none}
+.nav-link{
+  padding:8px 16px;border-radius:8px;font-size:13px;font-weight:600;
+  white-space:nowrap;text-decoration:none;color:var(--text2);transition:.2s;
+  border:1px solid transparent;cursor:pointer;background:none;font-family:'DM Sans',sans-serif;
+}
+.nav-link:hover{color:var(--text);background:var(--surface)}
+.nav-link.coral{border-color:var(--coralBorder);color:var(--coral)}
+.nav-link.orange{border-color:var(--orangeBorder);color:var(--orange)}
+.nav-link.rose{border-color:var(--roseBorder);color:var(--rose)}
+
+/* ── SECTIONS ── */
+section{padding:80px 0}
+.section-label{
+  display:inline-block;padding:4px 12px;border-radius:6px;font-size:12px;
+  font-weight:600;letter-spacing:1.5px;text-transform:uppercase;
+  font-family:'JetBrains Mono',monospace;margin-bottom:16px;
+}
+.section-label.pink{background:var(--pinkBg);color:var(--pink);border:1px solid var(--pinkBorder)}
+.section-label.coral{background:var(--coralBg);color:var(--coral);border:1px solid var(--coralBorder)}
+.section-label.orange{background:var(--orangeBg);color:var(--orange);border:1px solid var(--orangeBorder)}
+.section-label.rose{background:var(--roseBg);color:var(--rose);border:1px solid var(--roseBorder)}
+.section-label.green{background:var(--greenBg);color:var(--green);border:1px solid var(--greenBorder)}
+.section-label.blue{background:var(--blueBg);color:var(--blue);border:1px solid var(--blueBorder)}
+
+h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(36px,5vw,52px);letter-spacing:1px;color:#fff;margin-bottom:8px;line-height:1.1}
+h3{font-size:20px;font-weight:700;color:#fff;margin:32px 0 12px}
+h4{font-size:16px;font-weight:700;color:var(--text);margin:24px 0 8px}
+p{color:var(--text2);margin-bottom:16px;font-size:15px}
+p strong{color:var(--text);font-weight:600}
+
+/* ── MOTIVATION BOX ── */
+.motivation-box{
+  background:var(--surface);border-left:3px solid var(--accent);
+  border-radius:0 var(--radius) var(--radius) 0;padding:28px 32px;margin:32px 0;
+  border:1px solid var(--border);border-left:3px solid var(--accent);
+}
+.motivation-box h3{margin-top:0;color:var(--accent);font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:1px}
+.motivation-box p{font-size:14px;margin-bottom:12px}
+.motivation-box .highlight{
+  background:var(--accentGlow);border-radius:10px;padding:16px 20px;margin-top:16px;
+  border:1px solid rgba(255,123,147,.15);
+}
+.motivation-box .highlight p{margin:0;font-weight:600;color:var(--accent);font-size:14px}
+
+/* ── MONTH TABS ── */
+.month-tabs{display:flex;gap:8px;margin:0 0 32px;flex-wrap:wrap}
+.month-tab{
+  padding:10px 24px;border-radius:8px;font-size:14px;font-weight:600;
+  white-space:nowrap;cursor:pointer;transition:.25s;
+  border:1px solid var(--border);background:var(--surface);color:var(--text2);
+  font-family:'DM Sans',sans-serif;
+}
+.month-tab:hover{border-color:var(--text3);color:var(--text)}
+.month-tab.active-1{background:var(--coral);color:#fff;border-color:var(--coral)}
+.month-tab.active-2{background:var(--orange);color:#1a1216;border-color:var(--orange)}
+.month-tab.active-3{background:var(--rose);color:#fff;border-color:var(--rose)}
+
+.month-panel{display:none}
+.month-panel.active{display:block}
+
+.month-header{text-align:center;margin-bottom:32px}
+.month-header h2{margin-bottom:6px}
+.month-header p{color:var(--text2);font-size:15px}
+.m1 .month-header h2{color:var(--coral)}
+.m2 .month-header h2{color:var(--orange)}
+.m3 .month-header h2{color:var(--rose)}
+
+/* ── DAY CARDS ── */
+.day-card{
+  background:var(--surface);border-radius:var(--radius);margin-bottom:20px;
+  border:1px solid var(--border);overflow:hidden;transition:.3s;
+}
+.day-card:hover{border-color:var(--text3)}
+.day-title{
+  padding:16px 24px;color:#fff;font-weight:700;font-size:15px;
+  display:flex;align-items:center;gap:10px;cursor:pointer;
+  user-select:none;transition:.2s;
+}
+.day-title .arrow{margin-left:auto;transition:transform .3s;font-size:1.1rem;color:var(--text3)}
+.day-card.open .day-title .arrow{transform:rotate(180deg)}
+.day-content{display:none;padding:0 24px 24px}
+.day-card.open .day-content{display:block}
+
+.m1 .day-title{background:linear-gradient(135deg,rgba(255,140,124,.2),rgba(255,140,124,.05))}
+.m2 .day-title{background:linear-gradient(135deg,rgba(255,181,116,.2),rgba(255,181,116,.05))}
+.m3 .day-title{background:linear-gradient(135deg,rgba(255,92,138,.2),rgba(255,92,138,.05))}
+
+/* ── SECTION TITLES ── */
+.section-title{
+  font-weight:700;color:var(--accent);font-size:13px;padding:12px 0 8px;
+  border-bottom:1px solid var(--border);margin-top:20px;margin-bottom:12px;
+  text-transform:uppercase;letter-spacing:1px;font-family:'JetBrains Mono',monospace;
+}
+
+/* ── EXERCISE ROW ── */
+.exercise{
+  display:grid;grid-template-columns:32px 1fr;gap:12px;
+  padding:14px 0;border-bottom:1px solid var(--border);align-items:start;
+}
+.exercise:last-child{border-bottom:none}
+.ex-num{
+  width:32px;height:32px;
+  background:var(--accentGlow);color:var(--accent);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:.85rem;flex-shrink:0;margin-top:2px;
+  font-family:'JetBrains Mono',monospace;
+}
+.ex-body{min-width:0}
+.ex-header{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin-bottom:4px}
+.ex-name{font-weight:700;font-size:.95rem;color:#fff}
+.ex-meta{display:flex;gap:6px;flex-wrap:wrap}
+.ex-badge{font-size:.72rem;padding:2px 10px;border-radius:50px;font-weight:600}
+.badge-sets{background:var(--blueBg);color:var(--blue);border:1px solid var(--blueBorder)}
+.badge-weight{background:var(--orangeBg);color:var(--orange);border:1px solid var(--orangeBorder)}
+.badge-target{background:var(--roseBg);color:var(--rose);border:1px solid var(--roseBorder)}
+.badge-rpe{background:var(--greenBg);color:var(--green);border:1px solid var(--greenBorder)}
+.ex-tip{font-size:.85rem;color:var(--text2);line-height:1.6;margin-top:4px}
+.ex-tip strong{color:var(--text)}
+
+/* ── NOTES ── */
+.notes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:32px 0}
+.note-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:24px;transition:.3s;position:relative;overflow:hidden;
+}
+.note-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--accent)}
+.note-card:hover{border-color:var(--text3);transform:translateY(-2px)}
+.note-card h3{
+  font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.5px;
+  margin-bottom:12px;color:var(--accent);
+}
+.note-card ul{list-style:none;padding:0}
+.note-card li{
+  padding:7px 0;font-size:.88rem;color:var(--text2);
+  border-bottom:1px solid var(--border);padding-left:18px;position:relative;
+}
+.note-card li::before{
+  content:'→';position:absolute;left:0;color:var(--accent);font-weight:700;
+}
+.note-card li:last-child{border:none}
+
+/* ── FOOTER ── */
+.footer{padding:60px 0 40px;border-top:1px solid var(--border);text-align:center}
+.footer p{font-size:13px;color:var(--text3)}
+
+/* ── SCHEDULE BAR ── */
+.schedule-bar{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:24px 0}
+.schedule-day{
+  padding:12px 6px;border-radius:8px;text-align:center;font-size:12px;
+  font-weight:600;border:1px solid var(--border);background:var(--surface);
+}
+.schedule-day .day-name{font-family:'JetBrains Mono',monospace;color:var(--text3);font-size:10px;letter-spacing:1px}
+.schedule-day .day-type{margin-top:4px;font-size:13px}
+.schedule-day.glute{border-color:var(--roseBorder);background:var(--roseBg)}
+.schedule-day.glute .day-type{color:var(--rose)}
+.schedule-day.core{border-color:var(--orangeBorder);background:var(--orangeBg)}
+.schedule-day.core .day-type{color:var(--orange)}
+.schedule-day.glute2{border-color:var(--coralBorder);background:var(--coralBg)}
+.schedule-day.glute2 .day-type{color:var(--coral)}
+.schedule-day.full{border-color:var(--blueBorder);background:var(--blueBg)}
+.schedule-day.full .day-type{color:var(--blue)}
+.schedule-day.off{border-color:var(--border);background:var(--surface)}
+.schedule-day.off .day-type{color:var(--text3)}
+
+/* ── INFO BOX ── */
+.info-box{
+  background:var(--surface);border-left:3px solid var(--accent);
+  border-radius:0 var(--radius) var(--radius) 0;padding:16px 20px;margin:20px 0;
+}
+.info-box p{margin:0;font-size:14px}
+
+/* ── SUPPLEMENT TABLE ── */
+.supp-wrap{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin:20px 0}
+.supp-header{
+  padding:14px 20px;font-weight:700;font-size:14px;color:#fff;
+  background:linear-gradient(135deg,rgba(255,123,147,.15),rgba(255,176,136,.08));
+  border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;
+  font-family:'JetBrains Mono',monospace;letter-spacing:.5px;text-transform:uppercase;
+}
+.supp-item{
+  display:grid;grid-template-columns:170px 100px 1fr;gap:12px;
+  padding:12px 20px;border-bottom:1px solid var(--border);align-items:center;font-size:14px;
+}
+.supp-item:last-child{border-bottom:none}
+.supp-name{font-weight:600;color:#fff}
+.supp-dose{font-family:'JetBrains Mono',monospace;color:var(--accent2);font-size:13px}
+.supp-note{color:var(--text2);font-size:13px}
+.refs{margin-top:40px;text-align:left}
+.refs h4{color:var(--text2);font-size:13px;margin-bottom:12px;font-family:'JetBrains Mono',monospace;letter-spacing:.5px}
+.refs p{font-size:12px;color:var(--text3);margin-bottom:6px;font-style:italic}
+
+/* ── TRACKER ── */
+.tracker-controls{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.tracker-controls select,.tracker-controls button{
+  padding:10px 16px;border-radius:8px;font-size:14px;font-family:'DM Sans',sans-serif;
+  border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;transition:.2s;
+}
+.tracker-controls select:focus,.tracker-controls button:focus{outline:none;border-color:var(--accent)}
+.tracker-controls button{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600}
+.tracker-controls button:hover{opacity:.9}
+.tracker-controls button.secondary{background:var(--surface2);color:var(--text2);border-color:var(--border)}
+.tracker-controls button.danger{background:var(--roseBg);color:var(--rose);border-color:var(--roseBorder)}
+.log-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:16px 0}
+.log-table{width:100%;border-collapse:collapse;font-size:14px}
+.log-table th{
+  background:var(--surface2);padding:10px 12px;text-align:left;font-weight:600;
+  color:var(--text2);font-size:11px;text-transform:uppercase;letter-spacing:.5px;
+  border-bottom:1px solid var(--border);font-family:'JetBrains Mono',monospace;
+}
+.log-table td{padding:8px 12px;border-bottom:1px solid var(--border)}
+.log-table input{
+  width:70px;padding:6px 8px;border-radius:6px;border:1px solid var(--border);
+  background:var(--surface2);color:var(--text);font-size:14px;font-family:'JetBrains Mono',monospace;
+  text-align:center;
+}
+.log-table input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 2px var(--accentGlow)}
+.log-table input::placeholder{color:var(--text3);font-size:12px}
+.log-table .exercise-name{font-weight:600;color:#fff;min-width:160px}
+.log-table .set-group{display:flex;gap:6px;flex-wrap:wrap}
+.log-table .set-item{
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  background:var(--surface);padding:6px;border-radius:6px;border:1px solid var(--border);min-width:75px;
+}
+.log-table .set-label{font-size:10px;color:var(--text3);font-family:'JetBrains Mono',monospace}
+.tab-bar{display:flex;gap:4px;margin-bottom:20px;border-bottom:1px solid var(--border);padding-bottom:0}
+.tab-btn{
+  padding:10px 20px;font-size:14px;font-weight:600;color:var(--text3);
+  background:none;border:none;border-bottom:2px solid transparent;cursor:pointer;
+  font-family:'DM Sans',sans-serif;transition:.2s;
+}
+.tab-btn:hover{color:var(--text)}
+.tab-btn.active{color:var(--accent);border-bottom-color:var(--accent)}
+.tab-content{display:none}
+.tab-content.active{display:block}
+.history-entry{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:16px;margin:12px 0;
+}
+.history-entry .hist-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.history-entry .hist-date{font-weight:600;color:#fff;font-size:15px}
+.history-entry .hist-day{font-size:12px;color:var(--accent);font-family:'JetBrains Mono',monospace}
+.history-entry .hist-exercises{font-size:13px;color:var(--text2)}
+.history-entry .hist-row{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.03)}
+.history-entry .hist-row:last-child{border-bottom:none}
+.history-entry .hist-ex{font-weight:500;color:var(--text)}
+.history-entry .hist-sets{font-family:'JetBrains Mono',monospace;color:var(--text2);font-size:12px}
+.body-log{margin:16px 0}
+.body-log .body-row{display:flex;gap:12px;align-items:center;margin:8px 0;flex-wrap:wrap}
+.body-log label{font-size:13px;color:var(--text2);min-width:80px}
+.body-log input{
+  width:90px;padding:8px 10px;border-radius:6px;border:1px solid var(--border);
+  background:var(--surface2);color:var(--text);font-size:14px;font-family:'JetBrains Mono',monospace;
+}
+.body-log input:focus{outline:none;border-color:var(--accent)}
+
+/* ── BODY PAGE (Redesigned) ── */
+.body-page{padding-bottom:20px}
+.body-week-selector{
+  display:flex;gap:10px;align-items:center;margin-bottom:20px;
+}
+.body-week-selector select{
+  flex:1;padding:12px 14px;border-radius:10px;font-size:14px;
+  background:var(--surface);color:var(--text);border:1px solid var(--border);
+  font-family:'DM Sans',sans-serif;
+}
+.body-save-btn{
+  padding:12px 20px;border-radius:10px;border:none;
+  background:var(--accent);color:#fff;font-size:14px;font-weight:600;
+  cursor:pointer;font-family:'DM Sans',sans-serif;white-space:nowrap;
+}
+.body-save-btn:active{transform:scale(.97);opacity:.8}
+
+.body-cards{display:flex;flex-direction:column;gap:10px}
+.body-card{
+  display:flex;align-items:center;gap:14px;padding:14px 16px;
+  background:var(--surface);border:1px solid var(--border);border-radius:14px;
+  transition:.2s;
+}
+.body-card.main{
+  background:linear-gradient(135deg,var(--surface) 0%,rgba(255,123,147,.08) 100%);
+  border-color:rgba(255,123,147,.2);
+}
+.body-card:focus-within{border-color:var(--accent);box-shadow:0 0 0 2px rgba(255,123,147,.15)}
+.body-card-icon{font-size:28px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:12px;background:var(--surface2);flex-shrink:0}
+.body-card-info{flex:1;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.body-card-info label{font-size:14px;font-weight:600;color:var(--text);min-width:auto}
+.body-input-wrap{display:flex;align-items:center;gap:4px}
+.body-input-wrap input{
+  width:80px;padding:10px 12px;border-radius:10px;border:1px solid var(--border);
+  background:var(--surface2);color:var(--text);font-size:16px;font-weight:600;
+  font-family:'JetBrains Mono',monospace;text-align:right;
+}
+.body-input-wrap input:focus{outline:none;border-color:var(--accent)}
+.body-unit{font-size:12px;color:var(--text3);font-weight:600;min-width:20px}
+
+.body-history-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:12px;
+  padding:14px 16px;margin-bottom:8px;
+}
+.body-history-card .bh-week{
+  font-size:13px;font-weight:700;color:var(--accent);
+  font-family:'JetBrains Mono',monospace;margin-bottom:6px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.body-history-card .bh-date{font-size:11px;color:var(--text3);font-weight:400}
+.body-history-card .bh-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.body-history-card .bh-item{text-align:center}
+.body-history-card .bh-val{font-size:16px;font-weight:700;color:var(--text);font-family:'JetBrains Mono',monospace}
+.body-history-card .bh-label{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px}
+.body-history-card .bh-diff{font-size:11px;font-weight:600;margin-left:4px}
+.bh-diff.up{color:var(--green)}
+.bh-diff.down{color:var(--rose)}
+
+.empty-state{text-align:center;padding:40px 20px;color:var(--text3)}
+.empty-state span{font-size:40px;display:block;margin-bottom:12px}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:20px 0}
+.stat-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:10px;
+  padding:16px;text-align:center;
+}
+.stat-card .stat-val{font-family:'Bebas Neue',sans-serif;font-size:28px;color:#fff}
+.stat-card .stat-label{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:1px;font-family:'JetBrains Mono',monospace;margin-top:2px}
+.stat-card.up .stat-val{color:var(--green)}
+.stat-card.down .stat-val{color:var(--rose)}
+.toast{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%);
+  background:var(--green);color:#fff;padding:12px 24px;border-radius:10px;
+  font-weight:600;font-size:14px;z-index:999;opacity:0;transition:.3s;pointer-events:none;
+}
+.toast.show{opacity:1}
+
+/* ── NUTRITION ── */
+.nutrition-box{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:24px;margin:24px 0;
+}
+.macro-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+.macro-item{
+  text-align:center;padding:16px 8px;border-radius:10px;
+  background:var(--surface2);border:1px solid var(--border);
+}
+.macro-item .macro-val{font-family:'Bebas Neue',sans-serif;font-size:32px;color:#fff}
+.macro-item .macro-label{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:1px;font-family:'JetBrains Mono',monospace;margin-top:4px}
+.macro-item.kcal .macro-val{color:var(--accent2)}
+.macro-item.protein .macro-val{color:var(--rose)}
+.macro-item.carb .macro-val{color:var(--orange)}
+.macro-item.fat .macro-val{color:var(--green)}
+.table-wrap{overflow-x:auto;margin:20px 0;border-radius:var(--radius);border:1px solid var(--border)}
+.table-wrap table{width:100%;border-collapse:collapse;font-size:14px}
+.table-wrap thead th{
+  background:var(--surface2);padding:12px 16px;text-align:left;font-weight:600;
+  color:var(--text2);font-size:12px;text-transform:uppercase;letter-spacing:.5px;
+  border-bottom:1px solid var(--border);font-family:'JetBrains Mono',monospace;
+  white-space:nowrap;
+}
+.table-wrap tbody td{padding:10px 16px;border-bottom:1px solid var(--border);color:var(--text)}
+.table-wrap tbody tr:last-child td{border-bottom:none}
+.table-wrap tbody tr:nth-child(even){background:rgba(255,255,255,.02)}
+.table-wrap tbody tr:hover{background:rgba(255,123,147,.04)}
+.table-wrap td:first-child{font-weight:600;color:#fff}
+.calorie-rule{
+  display:grid;grid-template-columns:auto 1fr;gap:10px;
+  padding:10px 0;border-bottom:1px solid var(--border);font-size:14px;
+}
+.calorie-rule:last-child{border-bottom:none}
+.calorie-rule .rule-icon{font-size:18px;width:28px;text-align:center}
+.calorie-rule .rule-text{color:var(--text2)}
+.calorie-rule .rule-text strong{color:var(--text)}
+.hydration-box{
+  background:var(--blueBg);border:1px solid var(--blueBorder);
+  border-radius:var(--radius);padding:20px;margin:20px 0;
+}
+.hydration-box h4{color:var(--blue);margin:0 0 8px}
+.hydration-box p{margin:0;font-size:14px}
+
+/* ── SHOPPING LIST ── */
+.shop-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:20px 0}
+.shop-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:18px;position:relative;overflow:hidden;
+}
+.shop-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.shop-card.protein-c::before{background:var(--rose)}
+.shop-card.carb-c::before{background:var(--orange)}
+.shop-card.fat-c::before{background:var(--green)}
+.shop-card.veggie-c::before{background:var(--blue)}
+.shop-card.other-c::before{background:var(--purple)}
+.shop-card h4{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:.5px;margin:0 0 10px;color:var(--accent)}
+.shop-card ul{list-style:none;padding:0;margin:0}
+.shop-card li{
+  padding:5px 0;font-size:13px;color:var(--text2);
+  border-bottom:1px solid var(--border);padding-left:16px;position:relative;
+}
+.shop-card li::before{content:'·';position:absolute;left:2px;color:var(--accent);font-weight:700;font-size:18px;line-height:1.4}
+.shop-card li:last-child{border:none}
+.shop-card li strong{color:var(--text)}
+
+/* ── RECIPE CARDS ── */
+.recipe-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  margin:10px 0;overflow:hidden;transition:.3s;
+}
+.recipe-card:hover{border-color:var(--text3)}
+.recipe-header{
+  padding:16px 20px;cursor:pointer;user-select:none;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+.recipe-header h4{
+  font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:.5px;
+  color:var(--accent);margin:0;flex:1;
+}
+.recipe-header .recipe-meta{
+  font-size:12px;color:var(--text3);font-family:'JetBrains Mono',monospace;
+  margin:0;white-space:nowrap;
+}
+.recipe-header .arrow{
+  transition:transform .3s;font-size:1.1rem;color:var(--text3);flex-shrink:0;
+}
+.recipe-card.open .recipe-header .arrow{transform:rotate(180deg)}
+.recipe-body{display:none;padding:0 20px 18px}
+.recipe-card.open .recipe-body{display:block}
+.recipe-steps{list-style:none;padding:0;margin:0;counter-reset:step}
+.recipe-steps li{
+  padding:6px 0 6px 28px;font-size:14px;color:var(--text2);
+  border-bottom:1px solid var(--border);position:relative;counter-increment:step;
+}
+.recipe-steps li::before{
+  content:counter(step);position:absolute;left:0;top:6px;
+  width:20px;height:20px;border-radius:50%;
+  background:var(--accentGlow);color:var(--accent);font-size:11px;
+  font-weight:700;display:flex;align-items:center;justify-content:center;
+  font-family:'JetBrains Mono',monospace;
+}
+.recipe-steps li:last-child{border:none}
+.recipe-steps li strong{color:var(--text)}
+
+/* ── RESPONSIVE ── */
+
+/* Tablet */
+@media(max-width:768px){
+  .container{padding:0 16px}
+  section{padding:60px 0}
+  .profile-grid{grid-template-columns:repeat(2,1fr)}
+  .schedule-bar{grid-template-columns:repeat(4,1fr)}
+  .notes-grid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+  .stats-grid{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+  .motivation-box{padding:20px 24px}
+  .nutrition-box{padding:20px}
+}
+
+/* Mobile */
+@media(max-width:640px){
+  .container{padding:0 14px}
+  section{padding:48px 0}
+
+  /* Hero */
+  .hero{min-height:85vh;min-height:85dvh;padding:0 16px}
+  .hero h1{font-size:clamp(42px,12vw,72px);letter-spacing:1px}
+  .hero-tag{font-size:11px;padding:5px 12px;letter-spacing:1.5px;margin-bottom:18px}
+  .hero-sub{font-size:15px;margin-bottom:28px}
+  .profile-grid{grid-template-columns:repeat(2,1fr);gap:8px;max-width:100%}
+  .profile-item{padding:10px}
+  .profile-item .value{font-size:18px}
+
+  /* Nav */
+  .nav{padding:8px 0}
+  .nav-inner{gap:6px;padding:0 14px}
+  .nav-link{padding:7px 12px;font-size:12px}
+
+  /* Typography */
+  h2{font-size:clamp(28px,7vw,42px)}
+  h3{font-size:17px;margin:24px 0 10px}
+  h4{font-size:14px;margin:18px 0 6px}
+  p{font-size:14px;margin-bottom:12px}
+
+  /* Schedule bar */
+  .schedule-bar{grid-template-columns:repeat(4,1fr);gap:3px}
+  .schedule-day{padding:8px 4px;font-size:11px;border-radius:6px}
+  .schedule-day .day-name{font-size:9px}
+  .schedule-day .day-type{font-size:11px}
+
+  /* Motivation & Info boxes */
+  .motivation-box{padding:18px 16px;margin:20px 0}
+  .motivation-box h3{font-size:22px}
+  .motivation-box p{font-size:13px}
+  .motivation-box .highlight{padding:12px 14px}
+  .info-box{padding:12px 14px}
+  .info-box p{font-size:13px}
+
+  /* Month tabs */
+  .month-tabs{gap:6px;margin-bottom:24px}
+  .month-tab{padding:8px 16px;font-size:13px;flex:1;text-align:center}
+
+  /* Day cards */
+  .day-title{padding:14px 16px;font-size:14px;gap:8px}
+  .day-content{padding:0 14px 16px}
+
+  /* Exercises */
+  .exercise{grid-template-columns:26px 1fr;gap:8px;padding:10px 0}
+  .ex-num{width:26px;height:26px;font-size:.75rem}
+  .ex-header{flex-direction:column;gap:4px}
+  .ex-name{font-size:.88rem}
+  .ex-badge{font-size:.68rem;padding:2px 8px}
+  .ex-tip{font-size:.8rem}
+  .section-title{font-size:12px;padding:10px 0 6px}
+
+  /* Notes & Shopping */
+  .notes-grid{grid-template-columns:1fr;gap:12px}
+  .shop-grid{grid-template-columns:1fr 1fr;gap:8px}
+  .shop-card{padding:14px}
+  .shop-card h4{font-size:16px}
+  .shop-card li{font-size:12px}
+  .recipe-header{padding:14px 16px}
+  .recipe-header h4{font-size:18px}
+  .recipe-header .recipe-meta{font-size:10px}
+  .recipe-body{padding:0 16px 14px}
+  .recipe-steps li{font-size:13px;padding-left:26px}
+  .note-card{padding:18px}
+  .note-card h3{font-size:20px}
+  .note-card li{font-size:.82rem;padding:6px 0 6px 16px}
+
+  /* Nutrition */
+  .macro-grid{grid-template-columns:repeat(2,1fr);gap:8px}
+  .macro-item{padding:12px 6px}
+  .macro-item .macro-val{font-size:26px}
+  .macro-item .macro-label{font-size:10px}
+  .nutrition-box{padding:16px;margin:16px 0}
+  .nutrition-box p{font-size:13px}
+  .table-wrap{margin:14px 0}
+  .table-wrap table{font-size:12px}
+  .table-wrap thead th{padding:8px 10px;font-size:10px;letter-spacing:0}
+  .table-wrap tbody td{padding:8px 10px;font-size:12px}
+  .calorie-rule{font-size:13px;gap:8px;padding:8px 0}
+  .calorie-rule .rule-icon{font-size:16px;width:22px}
+  .hydration-box{padding:14px}
+  .hydration-box p{font-size:13px}
+
+  /* Supplements */
+  .supp-wrap{margin:14px 0}
+  .supp-header{padding:12px 14px;font-size:12px}
+  .supp-item{grid-template-columns:1fr;gap:4px;padding:10px 14px}
+  .supp-dose{font-size:12px}
+  .supp-note{font-size:12px}
+  .refs p{font-size:11px}
+
+  /* Tracker */
+  .tab-bar{gap:0;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .tab-bar::-webkit-scrollbar{display:none}
+  .tab-btn{padding:8px 14px;font-size:13px;white-space:nowrap;flex-shrink:0}
+  .tracker-controls{gap:6px}
+  .tracker-controls select,.tracker-controls button{padding:8px 12px;font-size:13px}
+  .log-table{font-size:12px}
+  .log-table th{padding:6px 8px;font-size:10px}
+  .log-table td{padding:6px 8px}
+  .log-table input{width:52px;padding:5px 4px;font-size:12px}
+  .log-table .exercise-name{min-width:90px;font-size:12px}
+  .log-table .set-item{min-width:62px;padding:4px}
+  .log-table .set-label{font-size:9px}
+  .body-log .body-row{gap:8px}
+  .body-log label{min-width:60px;font-size:12px}
+  .body-log input{width:75px;padding:6px 8px;font-size:13px}
+  .stats-grid{grid-template-columns:repeat(2,1fr);gap:8px}
+  .stat-card{padding:12px}
+  .stat-card .stat-val{font-size:24px}
+  .stat-card .stat-label{font-size:10px}
+  .history-entry{padding:12px}
+  .history-entry .hist-header{flex-direction:column;align-items:flex-start;gap:4px;margin-bottom:8px}
+  .history-entry .hist-row{flex-direction:column;gap:2px;padding:6px 0}
+  .history-entry .hist-sets{font-size:11px}
+
+  /* Footer */
+  .footer{padding:40px 0 30px}
+  .footer p{font-size:12px}
+
+  /* Toast */
+  .toast{left:14px;right:14px;transform:none;text-align:center;font-size:13px;padding:10px 16px}
+}
+
+/* Small phones */
+@media(max-width:380px){
+  .container{padding:0 10px}
+  .hero h1{font-size:clamp(36px,11vw,56px)}
+  .hero-sub{font-size:14px}
+  .profile-grid{gap:6px}
+  .profile-item .value{font-size:16px}
+  .profile-item .label{font-size:10px}
+  .nav-link{padding:6px 10px;font-size:11px}
+  .month-tab{padding:7px 10px;font-size:12px}
+  .day-title{font-size:13px;padding:12px 12px}
+  .day-content{padding:0 12px 14px}
+  .macro-item .macro-val{font-size:22px}
+  .schedule-bar{grid-template-columns:repeat(4,1fr)}
+  .schedule-day{padding:6px 2px;font-size:10px}
+  .tab-btn{padding:7px 10px;font-size:12px}
+  .shop-grid{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:1fr 1fr;gap:6px}
+  .log-table input{width:46px;font-size:11px}
+  .log-table .set-item{min-width:54px}
+}
+
+/* ── GIF TOGGLE ── */
+.ex-gif-toggle{
+  display:inline-flex;align-items:center;gap:5px;
+  margin-top:8px;padding:5px 12px;border-radius:20px;
+  font-size:.78rem;font-weight:600;color:var(--accent);
+  background:var(--accentGlow);border:1px solid rgba(255,123,147,.2);
+  cursor:pointer;transition:.2s;user-select:none;
+  font-family:'JetBrains Mono',monospace;
+}
+.ex-gif-toggle:hover{background:rgba(255,123,147,.2);border-color:rgba(255,123,147,.35)}
+.ex-gif-toggle.open{background:rgba(255,123,147,.2);border-color:var(--accent)}
+.ex-gif-wrap{
+  max-height:0;overflow:hidden;transition:max-height .4s ease, margin .3s ease;
+  margin-top:0;
+}
+.ex-gif-wrap.open{max-height:400px;margin-top:10px}
+.ex-gif-wrap img{
+  width:100%;max-width:320px;display:block;border-radius:10px;
+  background:var(--surface2);border:1px solid var(--border);
+}
+.ex-gif-wrap .gif-loading{
+  display:flex;align-items:center;justify-content:center;
+  width:100%;max-width:320px;height:180px;border-radius:10px;
+  background:var(--surface2);border:1px solid var(--border);
+  color:var(--text3);font-size:13px;font-family:'JetBrains Mono',monospace;
+}
+@media(max-width:640px){
+  .ex-gif-wrap img{max-width:100%}
+  .ex-gif-toggle{font-size:.72rem;padding:4px 10px}
+}
+
+/* Safe area for notched phones */
+@supports(padding-bottom:env(safe-area-inset-bottom)){
+  .nav{padding-top:max(8px,env(safe-area-inset-top))}
+  .footer{padding-bottom:max(30px,env(safe-area-inset-bottom))}
+  .toast{bottom:max(24px,env(safe-area-inset-bottom))}
+}
+
+/* Touch-friendly tap targets */
+@media(hover:none) and (pointer:coarse){
+  .nav-link{min-height:44px;display:flex;align-items:center}
+  .month-tab{min-height:44px;display:flex;align-items:center;justify-content:center}
+  .tab-btn{min-height:44px}
+  .day-title{min-height:48px}
+  .tracker-controls select,.tracker-controls button{min-height:44px}
+}
+
+/* ── PRINT ── */
+@media print{
+  .hero{min-height:auto;padding:20px}
+  .nav,.month-tabs{display:none}
+  .month-panel{display:block!important;page-break-before:always}
+  .day-content{display:block!important}
+  .day-card{box-shadow:none;border:1px solid #444}
+}
+
+/* ══════════════════════════════════════════
+   MOBILE APP OPTIMIZATION
+   ══════════════════════════════════════════ */
+
+body{
+  padding-top:env(safe-area-inset-top);
+  padding-left:env(safe-area-inset-left);
+  padding-right:env(safe-area-inset-right);
+}
+
+/* ── MOBILE TOP BAR ── */
+.mobile-topbar{
+  display:none;position:fixed;top:0;left:0;right:0;z-index:250;
+  background:rgba(15,10,13,.97);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  padding:calc(8px + env(safe-area-inset-top)) 16px 10px;
+  border-bottom:1px solid var(--border);
+  align-items:center;justify-content:space-between;
+}
+.topbar-left{display:flex;align-items:center;gap:12px}
+.topbar-hamburger{
+  width:40px;height:40px;border-radius:10px;border:1px solid var(--border);
+  background:var(--surface);display:flex;align-items:center;justify-content:center;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;color:var(--text);
+}
+.topbar-hamburger svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+.topbar-title{font-family:'Bebas Neue',sans-serif;font-size:20px;color:#fff;letter-spacing:1px}
+.topbar-month{
+  font-size:10px;font-weight:600;font-family:'JetBrains Mono',monospace;
+  padding:3px 8px;border-radius:6px;letter-spacing:.5px;
+}
+.topbar-month.m1{background:var(--coralBg);color:var(--coral);border:1px solid var(--coralBorder)}
+.topbar-month.m2{background:var(--orangeBg);color:var(--orange);border:1px solid var(--orangeBorder)}
+.topbar-month.m3{background:var(--roseBg);color:var(--rose);border:1px solid var(--roseBorder)}
+.topbar-date{font-size:12px;color:var(--text3);font-family:'JetBrains Mono',monospace}
+
+/* ── SIDEBAR DRAWER ── */
+.sidebar-overlay{
+  display:none;position:fixed;inset:0;z-index:300;
+  background:rgba(0,0,0,.6);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+  opacity:0;transition:opacity .3s;
+}
+.sidebar-overlay.open{display:block;opacity:1}
+.sidebar{
+  position:fixed;top:0;left:0;bottom:0;z-index:301;
+  width:min(300px,80vw);
+  background:var(--bg);border-right:1px solid var(--border);
+  transform:translateX(-100%);transition:transform .3s cubic-bezier(.4,0,.2,1);
+  overflow-y:auto;-webkit-overflow-scrolling:touch;
+  padding:calc(20px + env(safe-area-inset-top)) 0 calc(20px + env(safe-area-inset-bottom));
+}
+.sidebar.open{transform:translateX(0)}
+.sidebar-header{padding:0 20px 20px;border-bottom:1px solid var(--border);margin-bottom:8px}
+.sidebar-header h3{font-family:'Bebas Neue',sans-serif;font-size:24px;color:#fff;letter-spacing:1px;margin:0 0 4px}
+.sidebar-header p{font-size:12px;color:var(--text3);margin:0}
+.sidebar-close{
+  position:absolute;top:calc(16px + env(safe-area-inset-top));right:16px;
+  width:32px;height:32px;border-radius:8px;border:1px solid var(--border);
+  background:var(--surface);display:flex;align-items:center;justify-content:center;
+  cursor:pointer;color:var(--text2);font-size:18px;
+}
+.sidebar-group{padding:8px 12px}
+.sidebar-group-label{
+  font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;
+  color:var(--text3);font-family:'JetBrains Mono',monospace;padding:8px 8px 6px;
+}
+.sidebar-item{
+  display:flex;align-items:center;gap:10px;
+  padding:12px 12px;border-radius:10px;cursor:pointer;
+  color:var(--text2);font-size:14px;font-weight:500;
+  transition:.15s;-webkit-tap-highlight-color:transparent;
+  text-decoration:none;border:none;background:none;width:100%;text-align:left;
+}
+.sidebar-item:hover,.sidebar-item:active{background:var(--surface);color:var(--text)}
+.sidebar-item .si-icon{
+  width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;
+  font-size:16px;flex-shrink:0;
+}
+.sidebar-item .si-icon.coral{background:var(--coralBg);border:1px solid var(--coralBorder)}
+.sidebar-item .si-icon.orange{background:var(--orangeBg);border:1px solid var(--orangeBorder)}
+.sidebar-item .si-icon.rose{background:var(--roseBg);border:1px solid var(--roseBorder)}
+.sidebar-item .si-icon.pink{background:var(--pinkBg);border:1px solid var(--pinkBorder)}
+.sidebar-item .si-icon.green{background:var(--greenBg);border:1px solid var(--greenBorder)}
+.sidebar-item .si-icon.blue{background:var(--blueBg);border:1px solid var(--blueBorder)}
+.sidebar-item .si-label{line-height:1.2}
+.sidebar-item .si-sub{font-size:11px;color:var(--text3);display:block;margin-top:1px}
+
+/* ── TODAY SECTION ── */
+#today-section{display:none;padding:48px 0 32px}
+#today-section .today-header{
+  display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:8px;
+}
+#today-section .today-day-badge{font-family:'Bebas Neue',sans-serif;font-size:28px;color:#fff}
+.today-ex-list{display:flex;flex-direction:column;gap:8px;margin:16px 0}
+.today-ex-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:12px;
+  padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+.today-ex-card .ex-name{font-weight:600;color:#fff;font-size:15px;flex:1}
+.today-ex-card .ex-detail{
+  font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text3);
+  white-space:nowrap;text-align:right;
+}
+.today-ex-card .ex-tip{
+  font-size:12px;color:var(--text3);font-style:italic;
+  margin-top:6px;padding-top:6px;border-top:1px solid var(--border);display:none;
+}
+.today-ex-card.expanded .ex-tip{display:block}
+.today-ex-card .ex-top{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%}
+.today-rest-card{
+  background:linear-gradient(135deg,rgba(196,155,255,.08),rgba(196,155,255,.03));
+  border:1px solid var(--purpleBorder);border-radius:16px;
+  padding:32px 20px;text-align:center;margin:20px 0;
+}
+.today-rest-card h3{font-family:'Bebas Neue',sans-serif;font-size:32px;color:#fff;margin-bottom:8px}
+.today-rest-card p{color:var(--text2);font-size:14px;margin:4px 0}
+.today-log-btn{
+  display:block;width:100%;padding:16px;border-radius:12px;border:none;
+  background:var(--accent);color:#fff;font-size:16px;font-weight:700;
+  font-family:'DM Sans',sans-serif;cursor:pointer;margin-top:20px;
+  -webkit-tap-highlight-color:transparent;
+}
+.today-log-btn:active{opacity:.8;transform:scale(.98)}
+
+/* ── BACK BUTTON ── */
+.ref-back-btn{
+  display:none;margin-bottom:16px;
+  padding:10px 16px;border-radius:10px;border:1px solid var(--border);
+  background:var(--surface);color:var(--text2);font-size:14px;font-weight:600;
+  font-family:'DM Sans',sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;
+}
+.ref-back-btn:active{opacity:.7}
+@media(max-width:768px){.ref-back-btn{display:inline-flex;align-items:center;gap:6px}}
+
+/* ══════════════════════════════════════════
+   REDESIGNED TRACKER (Mobile-first)
+   ══════════════════════════════════════════ */
+.trk-header{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:16px;flex-wrap:wrap;gap:8px;
+}
+.trk-day-info{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.trk-day-badge{font-family:'Bebas Neue',sans-serif;font-size:26px;color:#fff;line-height:1}
+.trk-meta{
+  font-size:11px;color:var(--text3);font-family:'JetBrains Mono',monospace;
+  display:flex;gap:8px;flex-wrap:wrap;
+}
+.trk-meta span{padding:4px 8px;border-radius:6px;background:var(--surface2);border:1px solid var(--border)}
+.trk-change-btn{
+  padding:8px 12px;border-radius:8px;font-size:12px;font-weight:600;
+  background:var(--surface2);color:var(--text2);border:1px solid var(--border);
+  cursor:pointer;font-family:'DM Sans',sans-serif;-webkit-tap-highlight-color:transparent;
+}
+.trk-change-btn:active{opacity:.7}
+.trk-change-panel{
+  display:none;background:var(--surface);border:1px solid var(--border);
+  border-radius:12px;padding:16px;margin-bottom:16px;gap:8px;
+}
+.trk-change-panel.open{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.trk-change-panel select{
+  padding:12px 10px;border-radius:8px;font-size:14px;min-height:44px;
+  background:var(--surface2);color:var(--text);border:1px solid var(--border);
+  font-family:'DM Sans',sans-serif;
+}
+.trk-progress{margin:12px 0 20px}
+.trk-progress-bar{height:6px;border-radius:3px;background:var(--surface2);overflow:hidden}
+.trk-progress-fill{
+  height:100%;border-radius:3px;
+  background:linear-gradient(90deg,var(--accent),var(--green));transition:width .4s ease;
+}
+.trk-progress-text{
+  display:flex;justify-content:space-between;margin-top:6px;
+  font-size:11px;color:var(--text3);font-family:'JetBrains Mono',monospace;
+}
+.trk-ex-list{display:flex;flex-direction:column;gap:8px;margin-bottom:100px}
+.trk-ex-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:14px;
+  overflow:hidden;transition:border-color .2s;
+}
+.trk-ex-card.completed{border-color:var(--greenBorder)}
+.trk-ex-card.active-card{border-color:var(--pinkBorder)}
+.trk-ex-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 16px;cursor:pointer;-webkit-tap-highlight-color:transparent;gap:10px;
+}
+.trk-ex-head:active{opacity:.7}
+.trk-ex-num{
+  width:28px;height:28px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:700;flex-shrink:0;
+  background:var(--surface2);color:var(--text2);border:1px solid var(--border);
+  font-family:'JetBrains Mono',monospace;
+}
+.trk-ex-card.completed .trk-ex-num{background:var(--greenBg);color:var(--green);border-color:var(--greenBorder)}
+.trk-ex-card.active-card .trk-ex-num{background:var(--accentGlow);color:var(--accent);border-color:var(--pinkBorder)}
+.trk-ex-name{flex:1;font-weight:600;color:#fff;font-size:15px;line-height:1.2}
+.trk-ex-target{font-size:11px;color:var(--text3);font-family:'JetBrains Mono',monospace;white-space:nowrap}
+.trk-ex-arrow{color:var(--text3);font-size:10px;transition:.3s;flex-shrink:0}
+.trk-ex-card.open .trk-ex-arrow{transform:rotate(180deg)}
+.trk-ex-body{display:none;padding:0 16px 16px}
+.trk-ex-card.open .trk-ex-body{display:block}
+.trk-sets{display:flex;flex-direction:column;gap:6px}
+.trk-set-row{display:grid;grid-template-columns:36px 1fr 20px 1fr 36px;gap:6px;align-items:center}
+.trk-set-badge{
+  width:36px;height:36px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:700;
+  background:var(--surface2);color:var(--text3);border:1px solid var(--border);
+  font-family:'JetBrains Mono',monospace;
+}
+.trk-set-row.filled .trk-set-badge{background:var(--greenBg);color:var(--green);border-color:var(--greenBorder)}
+.trk-set-input{
+  width:100%;padding:12px 10px;border-radius:10px;
+  border:1px solid var(--border);background:var(--bg);
+  color:#fff;font-size:18px;font-weight:600;
+  font-family:'JetBrains Mono',monospace;text-align:center;
+  -webkit-appearance:none;appearance:none;min-height:48px;
+}
+.trk-set-input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accentGlow)}
+.trk-set-input::placeholder{color:var(--text3);font-size:13px;font-weight:400}
+.trk-set-x{text-align:center;color:var(--text3);font-size:14px;font-weight:600;font-family:'JetBrains Mono',monospace}
+.trk-set-check{
+  width:36px;height:36px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--surface2);border:1px solid var(--border);color:var(--text3);font-size:16px;
+}
+.trk-set-row.filled .trk-set-check{background:var(--greenBg);color:var(--green);border-color:var(--greenBorder)}
+.trk-prev-hint{
+  font-size:11px;color:var(--text3);font-family:'JetBrains Mono',monospace;
+  text-align:center;padding:4px 0 2px;grid-column:2/5;
+}
+.trk-ex-tip{
+  margin-top:10px;padding:10px 12px;border-radius:8px;
+  background:rgba(255,123,147,.05);border:1px solid rgba(255,123,147,.1);
+  font-size:12px;color:var(--text3);font-style:italic;
+}
+.trk-ex-tip::before{content:'💡 ';font-style:normal}
+
+/* Floating Save + Timer Bar */
+.trk-floating-bar{
+  position:fixed;bottom:calc(66px + env(safe-area-inset-bottom));
+  left:12px;right:12px;z-index:190;
+  display:none;grid-template-columns:auto 1fr;gap:8px;
+  background:rgba(15,10,13,.95);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border:1px solid var(--border);border-radius:14px;
+  padding:10px;box-shadow:0 -4px 24px rgba(0,0,0,.4);
+}
+.trk-timer-btn{
+  padding:12px 16px;border-radius:10px;border:none;
+  background:var(--surface2);color:var(--text);font-size:14px;font-weight:600;
+  font-family:'JetBrains Mono',monospace;cursor:pointer;
+  display:flex;align-items:center;gap:6px;
+  -webkit-tap-highlight-color:transparent;white-space:nowrap;
+}
+.trk-timer-btn.running{background:var(--orangeBg);color:var(--orange);border:1px solid var(--orangeBorder)}
+.trk-timer-btn:active{opacity:.7}
+.trk-save-btn{
+  padding:14px 20px;border-radius:10px;border:none;
+  background:var(--accent);color:#fff;font-size:16px;font-weight:700;
+  font-family:'DM Sans',sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;
+}
+.trk-save-btn:active{opacity:.8;transform:scale(.98)}
+
+/* ── BOTTOM NAV BAR (Mobile) ── */
+.bottom-nav{
+  display:none;position:fixed;bottom:0;left:0;right:0;z-index:200;
+  background:rgba(15,10,13,.95);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-top:1px solid var(--border);
+  padding:6px 0 calc(6px + env(safe-area-inset-bottom));
+}
+.bottom-nav-inner{display:grid;grid-template-columns:repeat(4,1fr);margin:0 auto;padding:0 8px}
+.bottom-nav-item{
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  padding:6px 4px;text-decoration:none;color:var(--text3);
+  font-size:10px;font-weight:600;transition:.2s;
+  -webkit-tap-highlight-color:transparent;border:none;background:none;cursor:pointer;
+}
+.bottom-nav-item svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bottom-nav-item.active{color:var(--accent)}
+.bottom-nav-item:active{transform:scale(.9);opacity:.7}
+
+/* ── FLOATING ACTION BUTTON ── */
+.fab{
+  display:none;position:fixed;z-index:150;
+  bottom:calc(80px + env(safe-area-inset-bottom));right:20px;
+  width:56px;height:56px;border-radius:50%;border:none;
+  background:var(--accent);color:#fff;font-size:24px;
+  box-shadow:0 4px 20px rgba(255,123,147,.4);
+  cursor:pointer;-webkit-tap-highlight-color:transparent;transition:.3s;
+}
+.fab:active{transform:scale(.9)}
+.fab svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ── MOBILE-SPECIFIC OVERRIDES ── */
+@media(max-width:768px){
+  .bottom-nav{display:block}
+  .mobile-topbar{display:flex}
+  .fab{display:flex;align-items:center;justify-content:center}
+
+  .nav{display:none}
+  .hero{display:none}
+
+  #program,#notes,#nutrition,#supps,#tracker,#today-section{display:none !important}
+  #program.show-section,#notes.show-section,#nutrition.show-section,
+  #supps.show-section,#tracker.show-section,#today-section.show-section{display:block !important}
+
+  html{scroll-padding-top:calc(64px + env(safe-area-inset-top))}
+  body{
+    padding-top:calc(56px + env(safe-area-inset-top));
+    padding-bottom:calc(70px + env(safe-area-inset-bottom));
+  }
+
+  section{padding:16px 0}
+  .container{padding:0 16px}
+  h2{font-size:clamp(28px,6vw,42px)}
+
+  #tracker > .container > .section-label,
+  #tracker > .container > h2,
+  #tracker > .container > p{display:none}
+
+  #tracker > .container{padding-bottom:80px}
+
+  .tab-bar{
+    display:flex;gap:0;border:1px solid var(--border);border-radius:12px;
+    overflow:hidden;margin-bottom:16px;padding:0;border-bottom:none;
+  }
+  .tab-btn{
+    flex:1;padding:12px 8px;font-size:12px;border-bottom:none;
+    border-radius:0;text-align:center;border-right:1px solid var(--border);
+  }
+  .tab-btn:last-child{border-right:none}
+  .tab-btn.active{background:var(--accentGlow);color:var(--accent);border-bottom:none}
+
+  .footer{display:none}
+
+  .toast{bottom:calc(90px + env(safe-area-inset-bottom));border-radius:12px;font-size:15px;padding:14px 28px}
+
+  html{-webkit-overflow-scrolling:touch}
+
+  button:active,.day-toggle:active,.nav-link:active,.meal-header:active,.day-title:active{
+    opacity:.7;transform:scale(.98);
+  }
+
+  button,select,.tab-btn,.day-toggle,.bottom-nav-item,.month-tab{
+    -webkit-user-select:none;user-select:none;
+  }
+}
+
+@media(max-width:375px){
+  .container{padding:0 12px}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════ MOBILE TOP BAR ═══════ -->
+<div class="mobile-topbar">
+  <div class="topbar-left">
+    <button class="topbar-hamburger" onclick="toggleSidebar()" aria-label="Menu">
+      <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <span class="topbar-title">SCULPT & CORE</span>
+    <span class="topbar-month m1" id="topbarMonth">AY 1</span>
+  </div>
+  <span class="topbar-date" id="topbarDate"></span>
+</div>
+
+<!-- ═══════ SIDEBAR DRAWER ═══════ -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+<nav class="sidebar" id="sidebar">
+  <button class="sidebar-close" onclick="toggleSidebar()">✕</button>
+  <div class="sidebar-header">
+    <h3>KUTUPHANEM</h3>
+    <p>Program detayları & bilgi</p>
+  </div>
+  <div class="sidebar-group">
+    <div class="sidebar-group-label">Program</div>
+    <button class="sidebar-item" onclick="openRefSection('program')">
+      <span class="si-icon pink">📋</span>
+      <span class="si-label">Genel Bakis<span class="si-sub">Program yapısı & haftalık plan</span></span>
+    </button>
+  </div>
+  <div class="sidebar-group">
+    <div class="sidebar-group-label">Bilgi & Rehber</div>
+    <button class="sidebar-item" onclick="openRefSection('notes')">
+      <span class="si-icon coral">📝</span>
+      <span class="si-label">Notlar & Ipuclari<span class="si-sub">Antrenman kuralları & rehber</span></span>
+    </button>
+    <button class="sidebar-item" onclick="openRefSection('nutrition')">
+      <span class="si-icon green">🥗</span>
+      <span class="si-label">Beslenme<span class="si-sub">Kalori, makro & ogun plani</span></span>
+    </button>
+    <button class="sidebar-item" onclick="openRefSection('supps')">
+      <span class="si-icon blue">💊</span>
+      <span class="si-label">Supplement<span class="si-sub">Takviye protokolu</span></span>
+    </button>
+  </div>
+  <div class="sidebar-group" style="border-top:1px solid var(--border);margin-top:8px;padding-top:12px">
+    <div class="sidebar-group-label">Hafta Ayari</div>
+    <div style="padding:4px 12px 12px">
+      <select id="sidebarWeekSelect" onchange="setCurrentWeek(this.value)" style="
+        width:100%;padding:10px 12px;border-radius:8px;font-size:14px;
+        background:var(--surface);color:var(--text);border:1px solid var(--border);
+        font-family:'DM Sans',sans-serif;
+      "></select>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════ TODAY SECTION (Mobile main view) ═══════ -->
+<section id="today-section">
+  <div class="container">
+    <div id="todayContent">
+      <!-- Dynamically filled by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ HERO ═══════ -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-tag">12 Hafta · 4 Gün/Hafta · GLute Odaklı</div>
+    <h1>SCULPT &<br><span>CORE</span><br>PROGRAMI</h1>
+    <p class="hero-sub">3 Aylık Glute Odaklı Dönüşüm — Core güçlendirme, abs tanımı ve genel kuvvet artışı ile birlikte</p>
+    <div class="profile-grid">
+      <div class="profile-item"><div class="label">Hafta</div><div class="value">12</div></div>
+      <div class="profile-item"><div class="label">Gün</div><div class="value">4/hf</div></div>
+      <div class="profile-item"><div class="label">Kilo</div><div class="value">52kg</div></div>
+      <div class="profile-item"><div class="label">Boy</div><div class="value">160cm</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ NAV ═══════ -->
+<nav class="nav">
+  <div class="container nav-inner">
+    <a href="#program" class="nav-link">Program</a>
+    <button class="nav-link coral" onclick="showMonth(1)">Ay 1: Temel</button>
+    <button class="nav-link orange" onclick="showMonth(2)">Ay 2: Hacim</button>
+    <button class="nav-link rose" onclick="showMonth(3)">Ay 3: Zirve</button>
+    <a href="#notes" class="nav-link">Notlar</a>
+    <a href="#nutrition" class="nav-link" style="border-color:var(--greenBorder);color:var(--green)">Beslenme</a>
+    <a href="#supps" class="nav-link">Supplement</a>
+    <a href="#tracker" class="nav-link" style="background:var(--accentGlow);color:var(--accent);border:1px solid var(--pinkBorder)">Antrenman Günlüğü</a>
+  </div>
+</nav>
+
+<!-- ═══════ OVERVIEW ═══════ -->
+<section id="program">
+  <div class="container">
+    <span class="section-label pink">Program Yapısı</span>
+    <h2>GENEL BAKIŞ</h2>
+
+    <div class="motivation-box">
+      <h3>BU PROGRAM TAM OLARAK NE YAPACAK?</h3>
+      <p><strong>Kalça (Gluteus Maximus, Medius, Minimus):</strong> Programın yıldızı. Haftada 2 gün direkt kalça günü var. Hip thrust, RDL, sumo squat gibi hareketlerle kalçanın 3 katmanını — üst, alt ve yanlarını — ayrı ayrı hedefliyoruz. Ay 1'de kalça-beyin bağlantısını kuruyorsun (çoğu kişi kalçasını aktive bile edemiyor), Ay 2'de hacim ve ağırlık artıyor, Ay 3'te ileri tekniklerle (pause rep, süperset, myo-rep) kalçayı şekillendiriyorsun.</p>
+      <p><strong>Bacak & Kalça Dengesi:</strong> Program glute-odaklı olduğu için çoğu hareket hip hinge ve kalça-dominant. Ama quad çalışmaktan korkma — kadınlarda düşük testosteron nedeniyle bacak "şişme" riski minimal. Squat ve leg press zaten programda var. Sumo stance ve yüksek ayak pozisyonu kalçayı daha çok hedefler ama güçlü quadlar da sağlıklı dizler ve güzel bacak şekli demek.</p>
+      <p><strong>Core & Abs:</strong> Sadece crunch yapıp bırakmıyoruz. Dead bug ile derin core, pallof press ile anti-rotasyon, hanging leg raise ile alt abs, woodchop ile oblikler, plank ile dayanıklılık. Ay 3'te negatif dragon flag ve hanging windshield wiper gibi ileri hareketlere ulaşacaksın — core'un çelik olacak. Tam dragon flag uzun vadeli hedef (6+ ay).</p>
+      <p><strong>Genel Kuvvet:</strong> Haftada 1 gün full body kuvvet günü var. Squat, row, press gibi temel compound hareketlerle tüm vücut güçleniyor. Güçlü olmak sadece estetik değil — günlük hayatı kolaylaştırır, duruşunu düzeltir, kendine güvenini artırır.</p>
+      <div class="highlight">
+        <p>3 ay sonra hedef: Hip thrust 50kg · Tanımlı abs · Yuvarlak kalça · Çelik core · Düzgün postür · Kendine güvenen bir sen</p>
+      </div>
+    </div>
+
+    <h3>Haftalık Plan</h3>
+    <div class="schedule-bar">
+      <div class="schedule-day glute"><div class="day-name">PZT</div><div class="day-type">Glute</div></div>
+      <div class="schedule-day core"><div class="day-name">SAL</div><div class="day-type">Core+Üst</div></div>
+      <div class="schedule-day off"><div class="day-name">ÇAR</div><div class="day-type">OFF</div></div>
+      <div class="schedule-day glute2"><div class="day-name">PER</div><div class="day-type">Glute 2</div></div>
+      <div class="schedule-day full"><div class="day-name">CUM</div><div class="day-type">Full Body</div></div>
+      <div class="schedule-day off"><div class="day-name">CMT</div><div class="day-type">OFF</div></div>
+      <div class="schedule-day off"><div class="day-name">PAZ</div><div class="day-type">OFF</div></div>
+    </div>
+
+    <!-- ── MONTH TABS ── -->
+    <div class="month-tabs">
+      <button class="month-tab active-1" onclick="showMonth(1)" id="tab1">Ay 1 — Temel</button>
+      <button class="month-tab" onclick="showMonth(2)" id="tab2">Ay 2 — Hacim</button>
+      <button class="month-tab" onclick="showMonth(3)" id="tab3">Ay 3 — Zirve</button>
+    </div>
+
+    <!-- ════════════════════ AY 1 ════════════════════ -->
+    <div class="month-panel m1 active" id="month1">
+      <div class="month-header">
+        <h2>AY 1 — TEMEL & AKTİVASYON</h2>
+        <p>Kalça-beyin bağlantısı kur · Core stabiliteyi öğren · Formları oturt · Temel kuvveti inşa et</p>
+      </div>
+
+      <div class="day-card open">
+        <div class="day-title" onclick="toggleDay(this)">GÜN 1 — GLUTE & HAMSTRING (Kalça Ana Gün) <span class="arrow">▾</span></div>
+        <div class="day-content">
+          <div class="section-title">Aktivasyon — Kalça Uyandırma (5dk)</div>
+          <div class="exercise"><div class="ex-num">1</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Banded Glute Bridge</span><div class="ex-meta"><span class="ex-badge badge-sets">3x15</span><span class="ex-badge badge-weight">Bant</span><span class="ex-badge badge-target">Gluteus Max</span></div></div><div class="ex-tip">Kalçayı kaldırırken <strong>SADECE kalçanı</strong> sık, bacakları değil. Üstte <strong>2sn tut</strong>, "eziyormuş gibi" sıkıştır. İnerken yere değme, 2cm kala tekrar kaldır. <strong>Topuklardan</strong> it, dizleri sürekli dışa bas. Parmak uçları hafif kalksın — bu kalçayı daha çok aktive eder.</div></div></div>
+          <div class="exercise"><div class="ex-num">2</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Banded Clamshell (İstiridye)</span><div class="ex-meta"><span class="ex-badge badge-sets">3x15/bacak</span><span class="ex-badge badge-weight">Bant</span><span class="ex-badge badge-target">Glute Medius</span></div></div><div class="ex-tip">Yan yat, dizler 90° bükük. Üst dizini aç ama <strong>kalçan SABİT kalacak</strong> — geriye dönme. Kalça yanında yanma hisset. <strong>2sn aç, 2sn kapat.</strong> Bu kas squatta dizlerin içe çökmesini engeller — kalça stabilitesinin temelidir.</div></div></div>
+          <div class="exercise"><div class="ex-num">3</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Monster Walk</span><div class="ex-meta"><span class="ex-badge badge-sets">2x20 adım</span><span class="ex-badge badge-weight">Bant</span><span class="ex-badge badge-target">Glute Med+Min</span></div></div><div class="ex-tip">Yarım squat pozisyonunda <strong>geniş adımlarla</strong> yana ve arkaya yürü. Dizler <strong>ASLA içe düşmeyecek</strong>. Kalça yanlarında yanma olmalı — yoksa bant çok hafif veya adımlar çok dar. Bant ayak bileklerinde daha zor, diz üstünde daha kolay.</div></div></div>
+
+          <div class="section-title">Ana Compound Hareketler — Ağır İş</div>
+          <div class="exercise"><div class="ex-num">4</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Hip Thrust (Barbell)</span><div class="ex-meta"><span class="ex-badge badge-sets">4x10-12</span><span class="ex-badge badge-weight">20-30kg</span><span class="ex-badge badge-target">Gluteus Max</span></div></div><div class="ex-tip">Bench'e <strong>kürek kemikleri hizasını</strong> yasla. Bar kalça kemiği üstüne oturacak (ped/sünger kullan). Tüm gücü <strong>TOPUKLARDAN</strong> ver. Üstte kalça tamamen düz olacak — hiperekstansiyon yapma. <strong>1sn sık, kontrollü indir.</strong> Çene göğse yakın, tavana bakma (beli zorlar). Ay 1'de formu oturt, ağırlığı kademeli artır. <strong>20kg ile başla, her hafta 2.5-5kg ekle.</strong> Programın EN ÖNEMLİ hareketi.</div></div></div>
+          <div class="exercise"><div class="ex-num">5</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Romanian Deadlift (RDL)</span><div class="ex-meta"><span class="ex-badge badge-sets">4x10-12</span><span class="ex-badge badge-weight">15-20kg</span><span class="ex-badge badge-target">Hamstring+Glute</span></div></div><div class="ex-tip">Dizleri <strong>minimal</strong> bük (kilitlme ama çok da bükme). Kalçanı <strong>ARKAYA it</strong> — arkandaki duvara kalçanla dokunmaya çalışıyorsun. Bar bacakların <strong>yakınında</strong> süzülecek. Hamstringlerin gerildiğini hissettiğinde dur (genelde diz kapağı altı). Sırt <strong>DÜMDÜZ</strong> — asla yuvarlama. Kaldırırken kalçayı öne it ve sık. Quad büyütmeden arka zinciri yakar.</div></div></div>
+          <div class="exercise"><div class="ex-num">6</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Bulgarian Split Squat</span><div class="ex-meta"><span class="ex-badge badge-sets">3x10/bacak</span><span class="ex-badge badge-weight">Vücut→6kg</span><span class="ex-badge badge-target">Glute Max</span></div></div><div class="ex-tip">Arka ayak bench'te. Ön ayak yeterince ileride — diz parmak ucunu <strong>GEÇMESİN</strong>. Gövde <strong>HAFİF öne eğik</strong> = kalça daha aktif (dik dursan quad çalışır). Topuktan it. İlk 2 hafta ağırlıksız başla, formu öğren. Denge zor olacak — normal, zamanla gelişir.</div></div></div>
+
+          <div class="section-title">İzolasyon — Kalça Detay Çalışması</div>
+          <div class="exercise"><div class="ex-num">7</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Lying Leg Curl</span><div class="ex-meta"><span class="ex-badge badge-sets">3x12</span><span class="ex-badge badge-weight">Makine</span><span class="ex-badge badge-target">Hamstring</span></div></div><div class="ex-tip">Kıvırırken <strong>PATLAT</strong>, indirirken <strong>3sn negatif</strong>. Kalçanı makineden kaldırma — bu hamstringi kısaltır ve hareketi bozar. Güçlü hamstring = kalça daha güzel durur, sarkma olmaz, sakatlık riski azalır.</div></div></div>
+
+          <div class="section-title">Finisher — Pump & Yanma</div>
+          <div class="exercise"><div class="ex-num">8</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Banded Glute Kickback</span><div class="ex-meta"><span class="ex-badge badge-sets">2x20/bacak</span><span class="ex-badge badge-weight">Bant</span><span class="ex-badge badge-target">Glute Max üst</span></div></div><div class="ex-tip">4'lü ayakta (eller+dizler yerde). Topukla tavana doğru it — <strong>BELİN oynamasın</strong>, hareket sadece kalçadan gelecek. <strong>2sn yukarı, 2sn aşağı.</strong> Son 5 tekrarda kalça <strong>YANACAK</strong> — bu yanma = görev tamamlandı.</div></div></div>
+        </div>
+      </div>
+
+      <div class="day-card">
+        <div class="day-title" onclick="toggleDay(this)">GÜN 2 — CORE & ABS + ÜST VÜCUT <span class="arrow">▾</span></div>
+        <div class="day-content">
+          <div class="section-title">Core & Abs — Karın Duvarı İnşası</div>
+          <div class="exercise"><div class="ex-num">1</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Dead Bug</span><div class="ex-meta"><span class="ex-badge badge-sets">3x10/taraf</span><span class="ex-badge badge-weight">Vücut ağ.</span><span class="ex-badge badge-target">Deep Core</span></div></div><div class="ex-tip">Sırt üstü, kollar tavana, dizler 90°. Karşı kol+bacağı <strong>AYNI ANDA</strong> yere doğru indir — ama <strong>BEL YERDEN KALKMAZ</strong>. Bel altına elini koy, hissetmeyi bırakırsan bel kalkmış = hareketi küçült. Nefes <strong>VER inerken</strong>. Yavaş yap — hız gereksiz. Derin core kaslarını öğreten temel hareket.</div></div></div>
+          <div class="exercise"><div class="ex-num">2</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Cable Pallof Press</span><div class="ex-meta"><span class="ex-badge badge-sets">3x12/taraf</span><span class="ex-badge badge-weight">Kablo hafif</span><span class="ex-badge badge-target">Oblik+Stabilite</span></div></div><div class="ex-tip">Kabloya yan dur, tutacağı göğüste tut, kolları düz ileri uzat. Kablo seni <strong>DÖNDÜRMEYE</strong> çalışacak ama sen <strong>DİRENECEKSİN</strong> (anti-rotasyon). Kollar düzken <strong>2sn bekle</strong>. Core titremesi = doğru yapıyorsun. Fonksiyonel core kuvvetinin TEMELİ bu hareket.</div></div></div>
+          <div class="exercise"><div class="ex-num">3</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Hanging Leg Raise</span><div class="ex-meta"><span class="ex-badge badge-sets">3x10</span><span class="ex-badge badge-weight">Bar</span><span class="ex-badge badge-target">Alt Abs</span></div></div><div class="ex-tip">Bara asıl, omuzları aşağı çek (kulaktan uzaklaştır). Bacakları 90°ye kaldır — zorluyorsa <strong>diz bük</strong>. Kritik nokta: <strong>PELVİSİNİ ÖNE DÖN</strong> (posterior tilt) — bu abs'ı aktive eder. Sadece bacak kaldırmak hip flexor çalıştırır, işe yaramaz. Sallanma = momentum = hile.</div></div></div>
+          <div class="exercise"><div class="ex-num">4</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Ab Wheel Rollout (Dizden)</span><div class="ex-meta"><span class="ex-badge badge-sets">3x8-10</span><span class="ex-badge badge-weight">Ab wheel</span><span class="ex-badge badge-target">Full Core</span></div></div><div class="ex-tip">Dizlerinin üstünde <strong>YAVAŞÇA</strong> ileri yuvarla — belin <strong>ÇÖKMEYECEK</strong>. Core'u öyle sık tut ki belin hiç hareket etmesin. Gidebildiğin kadar git, sonra karın kaslarınla geri çek. Kısa mesafe yeterli başta — <strong>her hafta 2-3cm uzat</strong>. Tüm core'u TEK harekette çalıştırır.</div></div></div>
+          <div class="exercise"><div class="ex-num">5</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Plank</span><div class="ex-meta"><span class="ex-badge badge-sets">3x30-45sn</span><span class="ex-badge badge-weight">Vücut ağ.</span><span class="ex-badge badge-target">Core dayanıklılık</span></div></div><div class="ex-tip">Dirsekler omuz altında, vücut <strong>TEK DÜZLEM</strong>. Kalça ne yukarıda ne aşağıda. Doğru yapıyorsan <strong>30sn bile cehennem</strong>. Trick: Dirsekleri ayaklara doğru çekiyormuş gibi düşün (hareket etme, kasları aktive et). Nefes almayı unutma.</div></div></div>
+
+          <div class="section-title">Üst Vücut — Genel Kuvvet</div>
+          <div class="exercise"><div class="ex-num">6</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Lat Pulldown</span><div class="ex-meta"><span class="ex-badge badge-sets">3x12</span><span class="ex-badge badge-weight">Orta</span><span class="ex-badge badge-target">Lat (sırt genişliği)</span></div></div><div class="ex-tip"><strong>DİRSEKLERİ</strong> aşağı-arkaya çek — ellerini değil. Sırtını hissetmiyorsan tutuşu daralt. Omuzları önce aşağı çek, sonra bar'ı indir. <strong>3sn negatif</strong>. Geniş sırt = bel ince görünür = kum saati vücut efekti.</div></div></div>
+          <div class="exercise"><div class="ex-num">7</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Seated Cable Row</span><div class="ex-meta"><span class="ex-badge badge-sets">3x12</span><span class="ex-badge badge-weight">Kablo</span><span class="ex-badge badge-target">Orta sırt</span></div></div><div class="ex-tip">Kürek kemiklerini <strong>BIÇAK GİBİ</strong> birbirine yaklaştır. Öne eğilme, arkaya yaslanma. Sırtında bir ceviz kırıyormuş gibi sık ortada. <strong>Postür düzeltici</strong> hareket #1 — masa başı çalışanlar için altın değerinde.</div></div></div>
+          <div class="exercise"><div class="ex-num">8</div><div class="ex-body"><div class="ex-header"><span class="ex-name">DB Shoulder Press</span><div class="ex-meta"><span class="ex-badge badge-sets">3x10</span><span class="ex-badge badge-weight">5-7kg DB</span><span class="ex-badge badge-target">Deltoidler</span></div></div><div class="ex-tip">Omuz hizasında tut, düz yukarı it. Dirsek <strong>90°'nin altına düşmesin</strong> (omuz eklemi zorlanır). Core sıkı, bel öne çıkmasın. Güzel yuvarlak omuz hatları oluşturur.</div></div></div>
+          <div class="exercise"><div class="ex-num">9</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Face Pull</span><div class="ex-meta"><span class="ex-badge badge-sets">3x15</span><span class="ex-badge badge-weight">Kablo hafif</span><span class="ex-badge badge-target">Arka Delt+Rotator</span></div></div><div class="ex-tip">Yüze doğru çek — dirsekler yukarıda ve dışarıda. Son pozisyonda "çift biceps pose" gibi görünmelisin. <strong>POSTÜR DÜZELTİCİ #1.</strong> Arka omuz güçlü = omuzlar geri çekilir = göğüs dik durur. Her antrenmana eklenebilir.</div></div></div>
+        </div>
+      </div>
+
+      <div class="day-card">
+        <div class="day-title" onclick="toggleDay(this)">GÜN 3 — GLUTE & HAFİF QUAD (Bacak Şişirmeden) <span class="arrow">▾</span></div>
+        <div class="day-content">
+          <div class="section-title">Aktivasyon</div>
+          <div class="exercise"><div class="ex-num">1</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Banded Sumo Walk</span><div class="ex-meta"><span class="ex-badge badge-sets">2x20 adım</span><span class="ex-badge badge-weight">Bant</span><span class="ex-badge badge-target">Glute Med</span></div></div><div class="ex-tip">Geniş duruş, parmaklar 45° dışa, yarım squat pozisyonunda yana yürü. Her adımda bantı <strong>GER</strong>. Sumo squat öncesi <strong>ŞART</strong> — kalça uyanmazsa quad devralır ve bacak şişer.</div></div></div>
+          <div class="exercise"><div class="ex-num">2</div><div class="ex-body"><div class="ex-header"><span class="ex-name">SL Glute Bridge</span><div class="ex-meta"><span class="ex-badge badge-sets">2x12/bacak</span><span class="ex-badge badge-weight">Vücut ağ.</span><span class="ex-badge badge-target">Glute Max tek</span></div></div><div class="ex-tip">Tek bacak yerde, diğer havada. Kalçayı <strong>tam sık</strong> üstte. Kalça yana düşüyorsa stabilizatörler zayıf — bu hareket onu düzeltecek. Zayıf tarafla başla.</div></div></div>
+
+          <div class="section-title">Ana Hareketler</div>
+          <div class="exercise"><div class="ex-num">3</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Sumo Squat (Goblet)</span><div class="ex-meta"><span class="ex-badge badge-sets">4x12</span><span class="ex-badge badge-weight">14-18kg DB</span><span class="ex-badge badge-target">Glute+İç bacak</span></div></div><div class="ex-tip">Ayaklar omuz genişliğinin <strong>1.5 katı</strong>, parmaklar 45° dışa. Dizler parmak uçları yönünde açılacak. <strong>Topuklardan</strong> kalk, dipte kalçayı sık. Sumo duruş = daha çok kalça + iç bacak, <strong>daha az ön quad</strong>. Normal squat yerine sumo tercih etmemizin sebebi bu.</div></div></div>
+          <div class="exercise"><div class="ex-num">4</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Smith Machine Hip Thrust</span><div class="ex-meta"><span class="ex-badge badge-sets">4x10-12</span><span class="ex-badge badge-weight">25-35kg</span><span class="ex-badge badge-target">Gluteus Max</span></div></div><div class="ex-tip">Smith'te <strong>denge düşünmezsin</strong>, sadece kalçaya odaklanırsın. Ayak pozisyonunu dene: ayaklar daha <strong>ileride = kalça</strong>, daha yakında = quad. Topukla it, üstte <strong>PATLAT</strong>. Daha ağır gidebilirsin çünkü stabilizasyon gerekmiyor.</div></div></div>
+          <div class="exercise"><div class="ex-num">5</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Step Up (Yüksek Kutu)</span><div class="ex-meta"><span class="ex-badge badge-sets">3x10/bacak</span><span class="ex-badge badge-weight">6-8kg DB</span><span class="ex-badge badge-target">Glute Max</span></div></div><div class="ex-tip">Kutu <strong>YÜKSEK</strong> olmalı — uyluk yere paralel veya biraz üstünde. Tüm gücü <strong>üstteki bacağın topuğundan</strong> ver — alttakiyle itme (hile yapma). Yüksek kutu = kalça, alçak kutu = quad. Yukarı çıkınca kalçayı sık.</div></div></div>
+
+          <div class="section-title">İzolasyon & Şekillendirme</div>
+          <div class="exercise"><div class="ex-num">6</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Cable Hip Abduction</span><div class="ex-meta"><span class="ex-badge badge-sets">3x15/bacak</span><span class="ex-badge badge-weight">Kablo</span><span class="ex-badge badge-target">Glute Med (yan)</span></div></div><div class="ex-tip">Kabloya ayak bileğinden bağlan, yan dur. Bacağı yana kaldır — gövde <strong>DİK</strong>, yana eğilme. Kalça yanında <strong>YANMA</strong> hisset. Kalçanın "yuvarlak" görünmesi için sadece maximus değil, <strong>medius da büyümeli</strong>. Makinede de yapılabilir.</div></div></div>
+          <div class="exercise"><div class="ex-num">7</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Leg Press (Yüksek+Geniş Ayak)</span><div class="ex-meta"><span class="ex-badge badge-sets">3x12</span><span class="ex-badge badge-weight">Makine</span><span class="ex-badge badge-target">Glute+Ham</span></div></div><div class="ex-tip">Ayaklarını platformun <strong>ÜST KISMINA</strong> koy ve geniş aç. Bu pozisyon kalça+hamstring ağırlıklı çalıştırır. Ayaklar <strong>aşağıda olsa quad</strong> dominant olur — YAPMA. Kalça sehpadan kalkmayacak. Dizleri tam kilitleme üstte.</div></div></div>
+          <div class="exercise"><div class="ex-num">8</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Seated Leg Curl</span><div class="ex-meta"><span class="ex-badge badge-sets">3x12</span><span class="ex-badge badge-weight">Makine</span><span class="ex-badge badge-target">Hamstring</span></div></div><div class="ex-tip">Patlayıcı kıvır (<strong>1sn</strong>), YAVAŞ bırak (<strong>3sn negatif</strong>). Hamstring kalçanın altında oturur — güçlü hamstring = kalça <strong>YUKARIDA</strong> durur, sarkma olmaz. Estetik açıdan kritik kas.</div></div></div>
+
+          <div class="section-title">Finisher</div>
+          <div class="exercise"><div class="ex-num">9</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Frog Pump</span><div class="ex-meta"><span class="ex-badge badge-sets">2x25</span><span class="ex-badge badge-weight">Vücut ağ.</span><span class="ex-badge badge-target">Glute Max</span></div></div><div class="ex-tip">Ayak <strong>tabanları birbirine</strong> değsin (kelebek pozisyonu). Kalçayı kaldır ve sık. Bu açı kalçanın <strong>farklı bir bölgesini</strong> hedefler. Son 10 tekrarda kalça <strong>YANACAK</strong> = metabolik stres = kas hacim pompası. Finisher olarak mükemmel.</div></div></div>
+        </div>
+      </div>
+
+      <div class="day-card">
+        <div class="day-title" onclick="toggleDay(this)">GÜN 4 — FULL BODY KUVVET + CORE FİNİŞ <span class="arrow">▾</span></div>
+        <div class="day-content">
+          <div class="section-title">Compound Kuvvet Hareketleri</div>
+          <div class="exercise"><div class="ex-num">1</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Barbell Squat (Paralel)</span><div class="ex-meta"><span class="ex-badge badge-sets">4x8-10</span><span class="ex-badge badge-weight">20-25kg</span><span class="ex-badge badge-target">Quad+Glute+Core</span></div></div><div class="ex-tip">Bar trapez kasının üstünde. Ayaklar omuz genişliğinde. <strong>PARALELE İN</strong> — uyluk yere paralel. Topuklardan kalk. Nefes: inerken <strong>AL</strong>, kalkarken <strong>VER</strong>. Core'u brace et — karına yumruk yiyecekmiş gibi sık. Squat <strong>TÜM vücudu</strong> çalıştırır, kuvvetin temeli.</div></div></div>
+          <div class="exercise"><div class="ex-num">2</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Barbell Row</span><div class="ex-meta"><span class="ex-badge badge-sets">4x10</span><span class="ex-badge badge-weight">15-20kg</span><span class="ex-badge badge-target">Sırt tam</span></div></div><div class="ex-tip">45° öne eğil, sırt <strong>DÜZ</strong>. Bar'ı göbek hizasına çek, dirsekler ARKAYA. Kürek kemiklerini sıkıştır. Güçlü sırt = iyi postür = estetik görünüm. Çok ağır gitme, formu koru.</div></div></div>
+          <div class="exercise"><div class="ex-num">3</div><div class="ex-body"><div class="ex-header"><span class="ex-name">DB Bench Press</span><div class="ex-meta"><span class="ex-badge badge-sets">3x10</span><span class="ex-badge badge-weight">7-9kg DB</span><span class="ex-badge badge-target">Göğüs+Triseps</span></div></div><div class="ex-tip">Dirsekler <strong>45° açıda</strong> (90° omzu zorlar). Göğüs kası güçlendirir. Kadınlarda göğüs çalışmak göğüs dokusunu kaldırmaz ama altındaki kası güçlendirir — <strong>destek etkisi</strong> yaratır.</div></div></div>
+          <div class="exercise"><div class="ex-num">4</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Overhead Press</span><div class="ex-meta"><span class="ex-badge badge-sets">3x10</span><span class="ex-badge badge-weight">10-15kg</span><span class="ex-badge badge-target">Deltoid+Core</span></div></div><div class="ex-tip">Ayakta, bar omuz önünde. Düz yukarı it — bar yüzünün önünden geçecek, kafanın üstünde bitecek. Core <strong>ÇELİK</strong> gibi sıkı, bel öne çıkmasın. Hafif başla — omuz sağlığı her şeyden önemli.</div></div></div>
+
+          <div class="section-title">Core Finisher</div>
+          <div class="exercise"><div class="ex-num">5</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Cable Woodchop</span><div class="ex-meta"><span class="ex-badge badge-sets">3x12/taraf</span><span class="ex-badge badge-weight">Kablo</span><span class="ex-badge badge-target">Oblik rotasyonel</span></div></div><div class="ex-tip">Yukarıdan aşağı veya aşağıdan yukarı çapraz çek. Hareket <strong>GÖVDEDEN</strong> gelecek — kollar sadece bağlantı. Kalça ve ayaklar <strong>SABİT</strong>, sadece gövde dönecek. Rotasyonel kuvvet günlük hayatta çok değerli.</div></div></div>
+          <div class="exercise"><div class="ex-num">6</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Reverse Crunch</span><div class="ex-meta"><span class="ex-badge badge-sets">3x15</span><span class="ex-badge badge-weight">Vücut ağ.</span><span class="ex-badge badge-target">Alt Abs</span></div></div><div class="ex-tip">Dizleri göğse çek <strong>AMA</strong> kalçanı <strong>YERDEN KALDIR</strong>. Pelvis dönmeli. Sadece diz çekmek = hip flexor çalıştırır, işe yaramaz. Alt karın en zor aktive olan bölge — sabırla çalış.</div></div></div>
+          <div class="exercise"><div class="ex-num">7</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Side Plank + Hip Dip</span><div class="ex-meta"><span class="ex-badge badge-sets">3x10/taraf</span><span class="ex-badge badge-weight">Vücut ağ.</span><span class="ex-badge badge-target">Oblik+Glute Med</span></div></div><div class="ex-tip">Yan plank pozisyonunda kalçanı yere indir (dip) ve geri kaldır. <strong>İki hedef tek hareket</strong> — hem oblikler hem kalça yanı. Yere <strong>değme</strong>, 2cm kala geri kaldır.</div></div></div>
+          <div class="exercise"><div class="ex-num">8</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Farmer's Walk</span><div class="ex-meta"><span class="ex-badge badge-sets">3x30m</span><span class="ex-badge badge-weight">14-18kg DB</span><span class="ex-badge badge-target">Core+Grip+Tüm</span></div></div><div class="ex-tip">İki elde ağır dumbbell, <strong>DİK</strong> yürü. Omuzlar arkada-aşağıda. Core <strong>TAŞTAN</strong> sert. Kısa kontrollü adımlar. Basit görünür ama <strong>TÜM vücudu</strong> çalıştırır. Fonksiyonel kuvvetin kralı.</div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════════════ AY 2 ════════════════════ -->
+    <div class="month-panel m2" id="month2">
+      <div class="month-header">
+        <h2>AY 2 — HACİM & YOĞUNLUK</h2>
+        <p>Ağırlık artır · Drop set & pause rep · Core ilerlet · Kalça büyüme sinyali ver</p>
+      </div>
+
+      <div class="day-card">
+        <div class="day-title" onclick="toggleDay(this)">GÜN 1 — HEAVY GLUTE (Ağır Kalça Günü) <span class="arrow">▾</span></div>
+        <div class="day-content">
+          <div class="section-title">Aktivasyon (Kısa — Artık Biliyorsun)</div>
+          <div class="exercise"><div class="ex-num">1</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Banded Hip Thrust ısınma</span><div class="ex-meta"><span class="ex-badge badge-sets">2x15</span><span class="ex-badge badge-weight">Bant</span><span class="ex-badge badge-target">Glute Max</span></div></div><div class="ex-tip">2 set yeterli — enerjiyi ağır setlere <strong>SAKLA</strong>. Kalça-beyin bağlantın artık oturdu, uzun aktivasyona gerek yok.</div></div></div>
+          <div class="exercise"><div class="ex-num">2</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Fire Hydrant + Kick</span><div class="ex-meta"><span class="ex-badge badge-sets">2x10/bacak</span><span class="ex-badge badge-weight">Bant</span><span class="ex-badge badge-target">Glute Med+Max</span></div></div><div class="ex-tip">4'lü ayakta dizini yana kaldır (fire hydrant) + aynı pozisyondan arkaya tekme. <strong>Kombine hareket</strong> = hızlı ve etkili aktivasyon.</div></div></div>
+
+          <div class="section-title">Ana Hareketler — AĞIR GİT</div>
+          <div class="exercise"><div class="ex-num">3</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Hip Thrust AĞIR</span><div class="ex-meta"><span class="ex-badge badge-sets">4x8-10</span><span class="ex-badge badge-weight">35-50kg</span><span class="ex-badge badge-target">Gluteus Max</span></div></div><div class="ex-tip"><strong>AĞIRLIK ARTIYOR.</strong> Son 2 tekrar ZOR olmalı. Üstte <strong>2sn squeeze</strong>. Pause rep dene: dipte 1sn bekle, sonra patlat — bu "ölü nokta" kuvvetini artırır. Form bozulursa ağırlık fazla. <strong>Hedef ay sonu: 50kg x 8.</strong></div></div></div>
+          <div class="exercise"><div class="ex-num">4</div><div class="ex-body"><div class="ex-header"><span class="ex-name">RDL (Barbell)</span><div class="ex-meta"><span class="ex-badge badge-sets">4x10</span><span class="ex-badge badge-weight">20-28kg</span><span class="ex-badge badge-target">Hamstring+Glute</span></div></div><div class="ex-tip">Daha ağır. Negatif fazı <strong>3sn'ye uzat</strong> — kas yıkımı artar = büyüme sinyali. Grip zorlanırsa mixed grip veya <strong>strap</strong> kullan. Mind-muscle connection artık oturmuş olmalı.</div></div></div>
+          <div class="exercise"><div class="ex-num">5</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Walking Lunge</span><div class="ex-meta"><span class="ex-badge badge-sets">3x12/bacak</span><span class="ex-badge badge-weight">8-10kg DB</span><span class="ex-badge badge-target">Glute+Quad</span></div></div><div class="ex-tip"><strong>UZUN adım = KALÇA.</strong> Kısa adım = quad dominant. Topuktan it, gövde hafif öne eğik. Arka diz yere yaklaşacak ama değmeyecek. Koordinasyon ve denge de gelişir.</div></div></div>
+
+          <div class="section-title">Hacim — Kalça Doldurma</div>
+          <div class="exercise"><div class="ex-num">6</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Cable Pull-Through</span><div class="ex-meta"><span class="ex-badge badge-sets">3x15</span><span class="ex-badge badge-weight">Kablo orta</span><span class="ex-badge badge-target">Glute Max</span></div></div><div class="ex-tip">Daha ağır ama kontrollü. 15 tekrar <strong>yanmalı</strong> = metabolik stres = kas pump'ı = büyüme sinyali.</div></div></div>
+          <div class="exercise"><div class="ex-num">7</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Reverse Hyperextension</span><div class="ex-meta"><span class="ex-badge badge-sets">3x12</span><span class="ex-badge badge-weight">Bench</span><span class="ex-badge badge-target">Glute+Erector</span></div></div><div class="ex-tip"><strong>YENİ HAREKET.</strong> Bench'e yüzüstü yat (kalçan kenardan sarksın). Bacakları yukarı kaldır — kalça kasılacak, <strong>bel DEĞİL</strong>. Bel ağrısı = bacakları çok kaldırıyorsun. Kalçanın üst bölgesini hedefler.</div></div></div>
+          <div class="exercise"><div class="ex-num">8</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Leg Curl DROP SET</span><div class="ex-meta"><span class="ex-badge badge-sets">3x(10+8+6)</span><span class="ex-badge badge-weight">Ağır→hafif</span><span class="ex-badge badge-target">Hamstring</span></div></div><div class="ex-tip"><strong>DROP SET:</strong> 10 tekrar ağır → hemen ağırlığı düşür 8 tekrar → tekrar düşür 6 tekrar. Dinlenme <strong>YOK</strong> aralarında. Kas liflerini TAMAMEN yorar. 3 set drop set = normal 6 setin işini görür.</div></div></div>
+          <div class="exercise"><div class="ex-num">9</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Banded Abduction (Oturarak)</span><div class="ex-meta"><span class="ex-badge badge-sets">3x20</span><span class="ex-badge badge-weight">Ağır bant</span><span class="ex-badge badge-target">Glute Med</span></div></div><div class="ex-tip">Bench'e otur, bant dizlerin üstünde. Dizleri dışa aç, banta karşı koy. Son 5 tekrarda <strong>partial rep</strong> yap. Kalça yuvarlağını <strong>şekillendiren</strong> hareket.</div></div></div>
+        </div>
+      </div>
+
+      <div class="day-card">
+        <div class="day-title" onclick="toggleDay(this)">GÜN 2 — CORE İLERİ + ÜST VÜCUT <span class="arrow">▾</span></div>
+        <div class="day-content">
+          <div class="section-title">Core — İleri Seviye</div>
+          <div class="exercise"><div class="ex-num">1</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Dead Bug (Ağırlıklı)</span><div class="ex-meta"><span class="ex-badge badge-sets">3x10/taraf</span><span class="ex-badge badge-weight">2-3kg DB</span><span class="ex-badge badge-target">Deep Core</span></div></div><div class="ex-tip">Eline küçük dumbbell al. Aynı hareket ama ağırlık core'u daha çok zorlar. <strong>BEL HÂLÂ YERDE</strong> — bu kural asla değişmez. Ağırlık formunu bozuyorsa bırak.</div></div></div>
+          <div class="exercise"><div class="ex-num">2</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Pallof Press + Rotation</span><div class="ex-meta"><span class="ex-badge badge-sets">3x10/taraf</span><span class="ex-badge badge-weight">Kablo</span><span class="ex-badge badge-target">Oblik 360°</span></div></div><div class="ex-tip">İleri uzat → sola dön → merkeze → geri çek. Hem <strong>anti-rotasyon</strong> hem <strong>aktif rotasyon</strong> = core her açıdan çalışır. Ay 1'e göre ciddi ilerleme.</div></div></div>
+          <div class="exercise"><div class="ex-num">3</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Hanging Leg Raise (Düz Bacak)</span><div class="ex-meta"><span class="ex-badge badge-sets">3x10-12</span><span class="ex-badge badge-weight">Bar</span><span class="ex-badge badge-target">Alt Abs</span></div></div><div class="ex-tip">Ay 1'de bükük dizdi. Şimdi bacaklar <strong>DÜZ</strong> — çok daha zor. Pelvis dönüşünü hisset. 90° üstüne çıkabilirsen bonus. Yapamıyorsan bükük dizle devam.</div></div></div>
+          <div class="exercise"><div class="ex-num">4</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Ab Wheel (Uzun Mesafe)</span><div class="ex-meta"><span class="ex-badge badge-sets">3x10</span><span class="ex-badge badge-weight">Ab wheel</span><span class="ex-badge badge-target">Full Core</span></div></div><div class="ex-tip">Daha <strong>UZAĞA</strong> uzan. Belin çökmeye başladığı nokta = limitin. <strong>Her hafta 2-3cm</strong> daha ileri. Core ilerlemeni en net gösteren hareket.</div></div></div>
+          <div class="exercise"><div class="ex-num">5</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Plank (Ağırlıklı)</span><div class="ex-meta"><span class="ex-badge badge-sets">3x30-45sn</span><span class="ex-badge badge-weight">5-10kg plaka</span><span class="ex-badge badge-target">Core</span></div></div><div class="ex-tip">Sırtına plaka koy. <strong>45sn ağırlıklı > 2dk normal plank.</strong> Form aynı — düz çizgi, kalça düşmez.</div></div></div>
+
+          <div class="section-title">Üst Vücut — Kuvvet Artışı</div>
+          <div class="exercise"><div class="ex-num">6</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Lat Pulldown (Dar Tutuş)</span><div class="ex-meta"><span class="ex-badge badge-sets">4x10</span><span class="ex-badge badge-weight">Ağır</span><span class="ex-badge badge-target">Lat alt+biceps</span></div></div><div class="ex-tip">Dar tutuş = lat'ın <strong>alt kısmı + biceps</strong> daha çok çalışır. <strong>4 sete çıktı</strong> = hacim artışı.</div></div></div>
+          <div class="exercise"><div class="ex-num">7</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Seated Row (Geniş Tutuş)</span><div class="ex-meta"><span class="ex-badge badge-sets">4x10</span><span class="ex-badge badge-weight">Ağır</span><span class="ex-badge badge-target">Orta sırt kalınlık</span></div></div><div class="ex-tip">Geniş bar, dirsekleri <strong>YANA</strong> aç. Kürek kemikleri arası <strong>YANAR</strong>. Sırt kalınlaşır = postür düzelir.</div></div></div>
+          <div class="exercise"><div class="ex-num">8</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Arnold Press</span><div class="ex-meta"><span class="ex-badge badge-sets">3x10</span><span class="ex-badge badge-weight">6-8kg DB</span><span class="ex-badge badge-target">Tüm deltoid</span></div></div><div class="ex-tip">Avuçlar sana dönük başla, iterken <strong>döndür</strong> — üstte avuçlar öne baksın. Ön+yan+arka deltoidi <strong>TEK harekette</strong> çalıştırır. Arnold Schwarzenegger'in imza hareketi.</div></div></div>
+          <div class="exercise"><div class="ex-num">9</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Face Pull + Ext. Rotation</span><div class="ex-meta"><span class="ex-badge badge-sets">3x15</span><span class="ex-badge badge-weight">Kablo</span><span class="ex-badge badge-target">Arka delt+rotator</span></div></div><div class="ex-tip">Normal face pull + son pozisyonda bilekleri <strong>ARKAYA döndür</strong>. Bu ekstra rotasyon omuz sağlığını korur. Bench press yapıyorsan <strong>ZORUNLU</strong>.</div></div></div>
+        </div>
+      </div>
+
+      <div class="day-card">
+        <div class="day-title" onclick="toggleDay(this)">GÜN 3 — GLUTE VOLUME (Hacim Günü) <span class="arrow">▾</span></div>
+        <div class="day-content">
+          <div class="section-title">Aktivasyon</div>
+          <div class="exercise"><div class="ex-num">1</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Frog Pump</span><div class="ex-meta"><span class="ex-badge badge-sets">2x20</span><span class="ex-badge badge-weight">Vücut ağ.</span><span class="ex-badge badge-target">Glute Max</span></div></div><div class="ex-tip">Hızlı aktivasyon — 2 set yeterli. Kelebek pozisyonunda kalça pump'ı. Enerjiyi sakla.</div></div></div>
+
+          <div class="section-title">Ana Hareketler</div>
+          <div class="exercise"><div class="ex-num">2</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Sumo Deadlift</span><div class="ex-meta"><span class="ex-badge badge-sets">4x8-10</span><span class="ex-badge badge-weight">20-30kg</span><span class="ex-badge badge-target">Glute+Adductor</span></div></div><div class="ex-tip"><strong>AY 2'NİN YILDIZI.</strong> Geniş duruş, ayak parmakları 45° dışa, eller bacakların arasında bar. Kalçayı aşağı it, sırt düz tutarak kalk. Sumo = <strong>kalça dominant</strong>. Conventional'a göre daha az bel stresi. İlk hafta formu öğren.</div></div></div>
+          <div class="exercise"><div class="ex-num">3</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Smith Hip Thrust (Pause Rep)</span><div class="ex-meta"><span class="ex-badge badge-sets">4x10</span><span class="ex-badge badge-weight">30-40kg</span><span class="ex-badge badge-target">Gluteus Max</span></div></div><div class="ex-tip">Her tekrarın <strong>DİP noktasında 2sn BEKLE</strong>. Elastik enerji ortadan kalkar = kalça DAHA ÇOK çalışır. Üstte de 1sn sık. Toplam gerilim süresi artar = büyüme sinyali artar. <strong>Acılı ama ETKİLİ.</strong></div></div></div>
+          <div class="exercise"><div class="ex-num">4</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Cable Kickback</span><div class="ex-meta"><span class="ex-badge badge-sets">3x12/bacak</span><span class="ex-badge badge-weight">Kablo</span><span class="ex-badge badge-target">Glute Max üst</span></div></div><div class="ex-tip">Ayak bileğinden bağlan, hafif öne eğil, bacağı düz arkaya it. <strong>Bel OYNAMASIN.</strong> Kablo sürekli gerilim verir — dumbbell kickback'ten üstün çünkü en zor noktada bile yük var.</div></div></div>
+
+          <div class="section-title">Hacim & Detay</div>
+          <div class="exercise"><div class="ex-num">5</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Leg Press (Tek Bacak)</span><div class="ex-meta"><span class="ex-badge badge-sets">3x10/bacak</span><span class="ex-badge badge-weight">Hafif-orta</span><span class="ex-badge badge-target">Glute dengeli</span></div></div><div class="ex-tip">Tek bacak = <strong>sağ-sol dengesizliğini</strong> düzeltir. Ayak yüksekte ve geniş. Her bacağı ayrı çalıştırmak simetriyi sağlar.</div></div></div>
+          <div class="exercise"><div class="ex-num">6</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Hip Abduction (15+10 Partial)</span><div class="ex-meta"><span class="ex-badge badge-sets">3x(15+10)</span><span class="ex-badge badge-weight">Orta-ağır</span><span class="ex-badge badge-target">Glute Med</span></div></div><div class="ex-tip">15 tam tekrar + hemen ardından <strong>10 partial</strong> (yarım) tekrar. Kasın en kısa pozisyonunda ekstra yanma yaratır. Büyümeyi <strong>hızlandırır</strong>.</div></div></div>
+          <div class="exercise"><div class="ex-num">7</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Lying Curl (4sn Negatif)</span><div class="ex-meta"><span class="ex-badge badge-sets">3x10</span><span class="ex-badge badge-weight">Orta</span><span class="ex-badge badge-target">Hamstring</span></div></div><div class="ex-tip">Kıvır hızlı (1sn), bırak <strong>YAVAŞ (4sn)</strong>. Bu 4sn negatif faz kas liflerinde mikro hasar yaratır = onarım = büyüme. DOMS (ertesi gün ağrısı) olacak — normal.</div></div></div>
+
+          <div class="section-title">Finisher — Cehennem</div>
+          <div class="exercise"><div class="ex-num">8</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Glute Bridge 100 REP Challenge</span><div class="ex-meta"><span class="ex-badge badge-sets">1x100</span><span class="ex-badge badge-weight">Bant</span><span class="ex-badge badge-target">Glute Max</span></div></div><div class="ex-tip"><strong>100 TEKRAR</strong> — dur, nefes al, devam et ama yere <strong>İNME</strong>. Kalçan havada kalacak, gerektiğinde üstte bekle. Metabolik stresi MAKSIMUMA çıkarır. Kalça POMPALANACAK. Ay 2'nin en acılı ama en <strong>tatmin edici</strong> finisher'ı.</div></div></div>
+        </div>
+      </div>
+
+      <div class="day-card">
+        <div class="day-title" onclick="toggleDay(this)">GÜN 4 — FULL BODY + CORE İLERİ <span class="arrow">▾</span></div>
+        <div class="day-content">
+          <div class="section-title">Kuvvet</div>
+          <div class="exercise"><div class="ex-num">1</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Barbell Squat (AĞIR)</span><div class="ex-meta"><span class="ex-badge badge-sets">4x6-8</span><span class="ex-badge badge-weight">25-35kg</span><span class="ex-badge badge-target">Quad+Glute+Core</span></div></div><div class="ex-tip"><strong>Tekrar düştü, ağırlık arttı.</strong> 6-8 = kuvvet aralığı. Son tekrar ZOR ama form BOZULMAZ. Kemer (lifting belt) kullanabilirsin. Squat'ta güçlenmek = her harekette güçlenmek.</div></div></div>
+          <div class="exercise"><div class="ex-num">2</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Pendlay Row</span><div class="ex-meta"><span class="ex-badge badge-sets">4x8</span><span class="ex-badge badge-weight">20-28kg</span><span class="ex-badge badge-target">Sırt tam</span></div></div><div class="ex-tip">Bar <strong>HER tekrarda yere değer</strong>. Yerden patlayıcı çek, kontrollü bırak. "Ölü noktadan" başlamak normal row'dan daha çok kuvvet geliştirir.</div></div></div>
+          <div class="exercise"><div class="ex-num">3</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Incline DB Press</span><div class="ex-meta"><span class="ex-badge badge-sets">3x10</span><span class="ex-badge badge-weight">8-10kg DB</span><span class="ex-badge badge-target">Üst göğüs</span></div></div><div class="ex-tip">Bench <strong>30-45° eğimde</strong>. Üst göğüs + ön omuz daha çok çalışır. Dekolte bölgesini belirginleştirir.</div></div></div>
+          <div class="exercise"><div class="ex-num">4</div><div class="ex-body"><div class="ex-header"><span class="ex-name">OHP (Barbell)</span><div class="ex-meta"><span class="ex-badge badge-sets">3x8</span><span class="ex-badge badge-weight">12-18kg</span><span class="ex-badge badge-target">Deltoid+Core</span></div></div><div class="ex-tip">Daha ağır, daha az tekrar. Core çelik gibi sıkı. Güçlü overhead press = güçlü ve sağlıklı omuzlar.</div></div></div>
+
+          <div class="section-title">Core Finisher — İleri Seviye</div>
+          <div class="exercise"><div class="ex-num">5</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Cable Woodchop (Hızlı)</span><div class="ex-meta"><span class="ex-badge badge-sets">3x10/taraf</span><span class="ex-badge badge-weight">Kablo orta</span><span class="ex-badge badge-target">Oblik Power</span></div></div><div class="ex-tip">Biraz daha <strong>PATLAYICI</strong> — ama kontrol hâlâ var. Hız = güç (power). Rotasyonel güç sporda çok değerli.</div></div></div>
+          <div class="exercise"><div class="ex-num">6</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Dragon Flag (Negatif)</span><div class="ex-meta"><span class="ex-badge badge-sets">3x5-6</span><span class="ex-badge badge-weight">Bench</span><span class="ex-badge badge-target">Abs PRO</span></div></div><div class="ex-tip"><strong>YENİ ve ZOR.</strong> Bench'e yat, başının arkasından tut. Bacakları yukarı kaldır, tüm vücudu TEK PARÇA halinde <strong>YAVAŞÇA indir</strong>. Bruce Lee'nin hareketi. Sadece <strong>NEGATİF</strong> (indirme) yap. Yapamıyorsan bükük dizle dene.</div></div></div>
+          <div class="exercise"><div class="ex-num">7</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Suitcase Carry</span><div class="ex-meta"><span class="ex-badge badge-sets">3x30m/taraf</span><span class="ex-badge badge-weight">14-18kg DB</span><span class="ex-badge badge-target">Oblik lateral</span></div></div><div class="ex-tip">TEK elde ağır DB, DİK yürü. Yana <strong>eğilmemeli</strong> — oblikler seni dik tutacak. Farmer's walk'un tek taraflı versiyonu.</div></div></div>
+          <div class="exercise"><div class="ex-num">8</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Hollow Body Hold</span><div class="ex-meta"><span class="ex-badge badge-sets">3x20-30sn</span><span class="ex-badge badge-weight">Vücut ağ.</span><span class="ex-badge badge-target">Core jimnastik</span></div></div><div class="ex-tip">Kollar baş üstünde düz, bacaklar düz havada. <strong>BEL YERE YAPIŞIK.</strong> Muz şekli. Jimnastikçilerin temel core hareketi. <strong>20sn bile cehennem.</strong></div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════════════ AY 3 ════════════════════ -->
+    <div class="month-panel m3" id="month3">
+      <div class="month-header">
+        <h2>AY 3 — ZİRVE & ŞEKİLLENDİRME</h2>
+        <p>En ağır kaldırışlar · Süperset & myo-rep · Kalça şekillendirme · Core power zirvesi</p>
+      </div>
+
+      <div class="day-card">
+        <div class="day-title" onclick="toggleDay(this)">GÜN 1 — GLUTE POWER (En Ağır Gün) <span class="arrow">▾</span></div>
+        <div class="day-content">
+          <div class="section-title">Aktivasyon (Minimal)</div>
+          <div class="exercise"><div class="ex-num">1</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Banded Hip Thrust ısınma</span><div class="ex-meta"><span class="ex-badge badge-sets">2x12</span><span class="ex-badge badge-weight">Bant</span><span class="ex-badge badge-target">Glute Max</span></div></div><div class="ex-tip">3. ayda kalça-beyin bağlantın <strong>%100 oturmuş</strong>. 2 set ısınma yeterli — enerjiyi AĞIR setlere sakla.</div></div></div>
+
+          <div class="section-title">Ana Hareketler — PR Zamanı</div>
+          <div class="exercise"><div class="ex-num">2</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Hip Thrust HEAVY</span><div class="ex-meta"><span class="ex-badge badge-sets">5x6-8</span><span class="ex-badge badge-weight">50-70kg</span><span class="ex-badge badge-target">Gluteus Max</span></div></div><div class="ex-tip"><strong>PROGRAMIN YILDIZI.</strong> Hedef: <strong>70kg x 6</strong>. Piramit: 40x8 → 50x8 → 55x6 → 60x6 → 65-70x6. Her tekrarda kalçayı <strong>PATLAT</strong>. Spotter iste. FORM > ağırlık — her zaman. 20kg'dan buraya geldin — bu ilerleme inanılmaz. Progressive overload'un zirvesi.</div></div></div>
+          <div class="exercise"><div class="ex-num">3</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Sumo Deadlift (AĞIR)</span><div class="ex-meta"><span class="ex-badge badge-sets">4x6-8</span><span class="ex-badge badge-weight">25-35kg</span><span class="ex-badge badge-target">Glute+Post Chain</span></div></div><div class="ex-tip">Ay 2'den daha ağır. Lockout'ta kalçayı <strong>SIK</strong>. Mixed grip veya strap. En güçlü hareket — güçlü olmak güzel hissettirir.</div></div></div>
+          <div class="exercise"><div class="ex-num">4</div><div class="ex-body"><div class="ex-header"><span class="ex-name">B-Stance Hip Thrust</span><div class="ex-meta"><span class="ex-badge badge-sets">3x10/bacak</span><span class="ex-badge badge-weight">25-35kg</span><span class="ex-badge badge-target">Glute Max tek</span></div></div><div class="ex-tip"><strong>YENİ VARİASYON.</strong> Bir ayak normal, diğer sadece topukla yere değiyor (destek). İşin %80'ini çalışan bacak yapar. SL thrust'tan daha ağır ama yine tek taraflı etki. Simetri ve detay.</div></div></div>
+
+          <div class="section-title">Süperset Bloku — Dinlenme Yok</div>
+          <div class="exercise"><div class="ex-num">5a</div><div class="ex-body"><div class="ex-header"><span class="ex-name">RDL (Barbell)</span><div class="ex-meta"><span class="ex-badge badge-sets">3x10</span><span class="ex-badge badge-weight">22-30kg</span><span class="ex-badge badge-target">Hamstring+Glute</span></div></div><div class="ex-tip"><strong>SÜPERSET</strong> — biter bitmez 5b'ye geç. 3sn negatif. 3 ayın en ağır RDL'si.</div></div></div>
+          <div class="exercise"><div class="ex-num">5b</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Banded Glute Bridge (Burnout)</span><div class="ex-meta"><span class="ex-badge badge-sets">3x20</span><span class="ex-badge badge-weight">Ağır bant</span><span class="ex-badge badge-target">Glute Max</span></div></div><div class="ex-tip">RDL'den hemen sonra — dinlenme <strong>YOK</strong>. Kalça zaten yorgun, bu 20 tekrar onu <strong>BİTİRECEK</strong>. Süperset = zaman tasarrufu + yoğunluk + metabolik stres.</div></div></div>
+
+          <div class="section-title">Finisher — Myo-Rep</div>
+          <div class="exercise"><div class="ex-num">6</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Hip Abduction (Myo-Rep)</span><div class="ex-meta"><span class="ex-badge badge-sets">1x(15+4x5)</span><span class="ex-badge badge-weight">Ağır</span><span class="ex-badge badge-target">Glute Med</span></div></div><div class="ex-tip"><strong>MYO-REP:</strong> 15 tekrar yap, 5sn bekle, 5 tekrar, 5sn bekle, 5 tekrar... Toplam 4 mini set. Normal 5 sette yapacağın işi <strong>1 uzun sette</strong> yapar. Kalça yanları <strong>ÖLECEK</strong>. İleri seviye — Ay 3'e layık.</div></div></div>
+        </div>
+      </div>
+
+      <div class="day-card">
+        <div class="day-title" onclick="toggleDay(this)">GÜN 2 — CORE POWER + ÜST VÜCUT MAX <span class="arrow">▾</span></div>
+        <div class="day-content">
+          <div class="section-title">Core — Power & Kontrol</div>
+          <div class="exercise"><div class="ex-num">1</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Hanging Windshield Wiper</span><div class="ex-meta"><span class="ex-badge badge-sets">3x6-8/taraf</span><span class="ex-badge badge-weight">Bar</span><span class="ex-badge badge-target">Oblik+Abs ileri</span></div></div><div class="ex-tip">Bara asıl, bacakları yukarı kaldır (L-sit), sağa-sola <strong>SALLA</strong> (silecek gibi). En zor core hareketlerinden biri. Yapamıyorsan hanging oblique knee raise yap. <strong>Bunu yapabilmek = core kuvvetinin kanıtı.</strong></div></div></div>
+          <div class="exercise"><div class="ex-num">2</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Ab Wheel (Ayaktan)</span><div class="ex-meta"><span class="ex-badge badge-sets">3x5-8</span><span class="ex-badge badge-weight">Ab wheel</span><span class="ex-badge badge-target">Full Core ileri</span></div></div><div class="ex-tip"><strong>DİZDEN DEĞİL, AYAKTAN.</strong> Muazzam zor. 3-5 tekrar bile yeterli. Bel çökerse HEMEN dur. Yapamıyorsan dizden devam et. Ayaktan ab wheel = <strong>elit core kuvveti.</strong></div></div></div>
+          <div class="exercise"><div class="ex-num">3</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Pallof Press (Overhead)</span><div class="ex-meta"><span class="ex-badge badge-sets">3x10/taraf</span><span class="ex-badge badge-weight">Kablo</span><span class="ex-badge badge-target">Core 3D stabilite</span></div></div><div class="ex-tip">Normal pallof + kolları <strong>YUKARI</strong> uzat. Core'u 3 boyutta zorlar — rotasyon + fleksiyon + lateral. Çok daha zor, hafif ağırlık. Core stabilitenin <strong>zirvesi.</strong></div></div></div>
+          <div class="exercise"><div class="ex-num">4</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Dragon Flag (Negatif İleri)</span><div class="ex-meta"><span class="ex-badge badge-sets">3x5-8</span><span class="ex-badge badge-weight">Bench</span><span class="ex-badge badge-target">Abs ÇELİK</span></div></div><div class="ex-tip">Ay 2'deki negatif versiyonun gelişmiş hali — <strong>daha yavaş ve kontrollü negatif</strong> (4-5sn iniş). 5-8 tekrar. Tam dragon flag uzun vadeli hedef (6+ ay). Form bozulunca DUR.</div></div></div>
+
+          <div class="section-title">Üst Vücut — Maksimum Kuvvet (Süpersetler)</div>
+          <div class="exercise"><div class="ex-num">5</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Weighted Pull-up / Lat Pulldown</span><div class="ex-meta"><span class="ex-badge badge-sets">4x6-8</span><span class="ex-badge badge-weight">Ağır</span><span class="ex-badge badge-target">Lats+Biceps</span></div></div><div class="ex-tip">Pull-up yapabiliyorsan <strong>ağırlık ekle</strong> (dip belt). Yapamıyorsan pulldown'da EN AĞIR git. 6-8 tekrar = kuvvet. Sırt kuvveti vücudun arka yüzünü şekillendirir.</div></div></div>
+          <div class="exercise"><div class="ex-num">6</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Row + Face Pull (Süperset)</span><div class="ex-meta"><span class="ex-badge badge-sets">3x(10+15)</span><span class="ex-badge badge-weight">Kablo</span><span class="ex-badge badge-target">Orta sırt+Arka delt</span></div></div><div class="ex-tip">Row biter → hemen face pull. Arka vücudun tamamı çalışır. <strong>Postür düzeltici süperset.</strong></div></div></div>
+          <div class="exercise"><div class="ex-num">7</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Shoulder Press + Lateral Raise (Süperset)</span><div class="ex-meta"><span class="ex-badge badge-sets">3x(8+12)</span><span class="ex-badge badge-weight">8-10+4-5kg</span><span class="ex-badge badge-target">Tüm deltoid</span></div></div><div class="ex-tip">Press biter → hemen lateral raise. Omuzlar <strong>YANACAK</strong>. Press = kuvvet, raise = şekillendirme. Yuvarlak omuz hatları oluşur.</div></div></div>
+          <div class="exercise"><div class="ex-num">8</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Tricep + Bicep Curl (Süperset)</span><div class="ex-meta"><span class="ex-badge badge-sets">3x(12+12)</span><span class="ex-badge badge-weight">Kablo+DB</span><span class="ex-badge badge-target">Kol detay</span></div></div><div class="ex-tip">Pushdown + curl. Kollar <strong>tonlu ve şekilli</strong> olur — kalın olmaz (kadınlarda testosteron düşük).</div></div></div>
+        </div>
+      </div>
+
+      <div class="day-card">
+        <div class="day-title" onclick="toggleDay(this)">GÜN 3 — GLUTE SCULPT (Şekillendirme) <span class="arrow">▾</span></div>
+        <div class="day-content">
+          <div class="section-title">Ana Hareketler — Farklı Açılar</div>
+          <div class="exercise"><div class="ex-num">1</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Smith Hip Thrust (1.5 Rep)</span><div class="ex-meta"><span class="ex-badge badge-sets">4x8</span><span class="ex-badge badge-weight">35-50kg</span><span class="ex-badge badge-target">Gluteus Max</span></div></div><div class="ex-tip"><strong>1.5 REP:</strong> Yukarı çık → yarıya in → tekrar yukarı → tamamen in = 1 tekrar. Kalça <strong>3 kat</strong> daha uzun gerilim altında. 8 tekrar ama 16 gibi hissettirir. Şekillendirme tekniği.</div></div></div>
+          <div class="exercise"><div class="ex-num">2</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Cable Pull-Through (Tempo)</span><div class="ex-meta"><span class="ex-badge badge-sets">3x12</span><span class="ex-badge badge-weight">Kablo orta-ağır</span><span class="ex-badge badge-target">Glute+Ham</span></div></div><div class="ex-tip">Her tekrar <strong>2sn ileri, 1sn sık, 3sn geri</strong>. TEMPO KONTROLÜ. Yavaş = kas gerilim süresi artar = hipertrofi sinyali artar. Sadece kontrol ve kalça hissi.</div></div></div>
+          <div class="exercise"><div class="ex-num">3</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Curtsy Lunge</span><div class="ex-meta"><span class="ex-badge badge-sets">3x10/bacak</span><span class="ex-badge badge-weight">8-10kg DB</span><span class="ex-badge badge-target">Glute Med+Max açılı</span></div></div><div class="ex-tip"><strong>YENİ.</strong> Normal lunge ama arka bacağını <strong>ÇAPRAZ</strong> at (reverans gibi). Bu açı kalçanın üst-yan bölgesini hedefler — normal lunge'ın ulaşamadığı yer. Kalça yuvarlağını <strong>TAMAMLAYAN</strong> hareket.</div></div></div>
+
+          <div class="section-title">Süperset Hacim</div>
+          <div class="exercise"><div class="ex-num">4a</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Cable Kickback</span><div class="ex-meta"><span class="ex-badge badge-sets">3x12/bacak</span><span class="ex-badge badge-weight">Kablo</span><span class="ex-badge badge-target">Glute Max</span></div></div><div class="ex-tip"><strong>SÜPERSET</strong> — biter bitmez 4b'ye geç.</div></div></div>
+          <div class="exercise"><div class="ex-num">4b</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Hip Abduction</span><div class="ex-meta"><span class="ex-badge badge-sets">3x15</span><span class="ex-badge badge-weight">Makine</span><span class="ex-badge badge-target">Glute Med</span></div></div><div class="ex-tip">Kickback'ten hemen sonra. Max + medius <strong>arka arkaya</strong> = kalçanın her açısı yanar. Dinlenme setler ARASINDA 90sn.</div></div></div>
+
+          <div class="section-title">Detay & Finisher</div>
+          <div class="exercise"><div class="ex-num">5</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Leg Curl (Drop Set)</span><div class="ex-meta"><span class="ex-badge badge-sets">3x(10+8+6)</span><span class="ex-badge badge-weight">Ağır→hafif</span><span class="ex-badge badge-target">Hamstring</span></div></div><div class="ex-tip">Drop set — hamstringleri <strong>BİTİR</strong>. Kalçanın altını destekleyen kas. Ağırlığı düşürürken dinlenme yok.</div></div></div>
+          <div class="exercise"><div class="ex-num">6</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Frog Pump (Burnout)</span><div class="ex-meta"><span class="ex-badge badge-sets">1x50</span><span class="ex-badge badge-weight">Vücut ağ.</span><span class="ex-badge badge-target">Glute Max</span></div></div><div class="ex-tip">50 tekrar, kelebek pozisyonunda. <strong>Son damla.</strong> Kalça pompalanmış şekilde salonu terk edeceksin.</div></div></div>
+        </div>
+      </div>
+
+      <div class="day-card">
+        <div class="day-title" onclick="toggleDay(this)">GÜN 4 — FULL BODY MAX + CORE ZİRVE <span class="arrow">▾</span></div>
+        <div class="day-content">
+          <div class="section-title">Kuvvet — PR Peşinde</div>
+          <div class="exercise"><div class="ex-num">1</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Barbell Squat (AĞIR)</span><div class="ex-meta"><span class="ex-badge badge-sets">4x5-6</span><span class="ex-badge badge-weight">30-40kg</span><span class="ex-badge badge-target">Quad+Glute+Core</span></div></div><div class="ex-tip"><strong>En ağır squat.</strong> 5-6 tekrar, tam kuvvet aralığı. Kemer kullan. Paralele in, topuklardan patlat. 3 ayın kuvvet zirvesi.</div></div></div>
+          <div class="exercise"><div class="ex-num">2</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Pendlay Row (AĞIR)</span><div class="ex-meta"><span class="ex-badge badge-sets">4x6</span><span class="ex-badge badge-weight">22-30kg</span><span class="ex-badge badge-target">Sırt tam</span></div></div><div class="ex-tip">Yerden patlayıcı çek. <strong>6 tekrar ağır</strong> — sırt kuvvetinin zirvesi.</div></div></div>
+          <div class="exercise"><div class="ex-num">3</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Incline Press + Push-up (Süperset)</span><div class="ex-meta"><span class="ex-badge badge-sets">3x(8+max)</span><span class="ex-badge badge-weight">10-12kg DB</span><span class="ex-badge badge-target">Göğüs+Triseps</span></div></div><div class="ex-tip">Press biter → hemen push-up (yapabildiğin kadar). <strong>Göğüs BİTECEK.</strong></div></div></div>
+          <div class="exercise"><div class="ex-num">4</div><div class="ex-body"><div class="ex-header"><span class="ex-name">OHP + Lateral Raise (Süperset)</span><div class="ex-meta"><span class="ex-badge badge-sets">3x(6+12)</span><span class="ex-badge badge-weight">15-20kg+3-4kg</span><span class="ex-badge badge-target">Deltoid tam</span></div></div><div class="ex-tip">Press = kuvvet, raise = detay. <strong>Omuzlar yanacak.</strong> En ağır OHP — 3 ayın zirvesi.</div></div></div>
+
+          <div class="section-title">Core Finisher — Son Boss</div>
+          <div class="exercise"><div class="ex-num">5</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Dragon Flag (Negatif İleri)</span><div class="ex-meta"><span class="ex-badge badge-sets">3x5-8</span><span class="ex-badge badge-weight">Bench</span><span class="ex-badge badge-target">Abs PRO</span></div></div><div class="ex-tip"><strong>Kontrollü negatif</strong> (4-5sn iniş). Tam dragon flag 6+ aylık hedef — acele etme, negatifle güçlen. Form bozulunca DUR.</div></div></div>
+          <div class="exercise"><div class="ex-num">6</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Woodchop + Reverse Crunch (Süperset)</span><div class="ex-meta"><span class="ex-badge badge-sets">3x(10+15)</span><span class="ex-badge badge-weight">Kablo+Vücut</span><span class="ex-badge badge-target">Oblik+Alt abs</span></div></div><div class="ex-tip">Rotasyonel + alt abs. İki zayıf nokta <strong>tek süpersette</strong>. Core'un her yönden yanar.</div></div></div>
+          <div class="exercise"><div class="ex-num">7</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Weighted Plank</span><div class="ex-meta"><span class="ex-badge badge-sets">3x45-60sn</span><span class="ex-badge badge-weight">15-20kg plaka</span><span class="ex-badge badge-target">Core dayanıklılık</span></div></div><div class="ex-tip"><strong>15-20kg plaka</strong> sırtta. 1 dakika. Core dayanıklılığının son testi. Bu plak ile 45sn yapabiliyorsan <strong>KAZANDIN</strong>.</div></div></div>
+          <div class="exercise"><div class="ex-num">8</div><div class="ex-body"><div class="ex-header"><span class="ex-name">Farmer's Walk (AĞIR)</span><div class="ex-meta"><span class="ex-badge badge-sets">3x40m</span><span class="ex-badge badge-weight">20-24kg DB</span><span class="ex-badge badge-target">Core+Grip+Tüm</span></div></div><div class="ex-tip"><strong>En ağır farmer's walk.</strong> 40m, iki elde 20-24kg. Tüm vücut titrer. 3 ayın <strong>son hareketi</strong>. Bittiğinde her şey bitmiş olacak — ve sen <strong>bambaşka biri</strong> olacaksın.</div></div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════ NOTES ═══════ -->
+<section id="notes" style="background:var(--surface)">
+  <div class="container">
+    <span class="section-label coral">Rehber</span>
+    <h2>NOTLAR & İPUÇLARI</h2>
+
+    <div class="notes-grid">
+      <div class="note-card">
+        <h3>KALÇA BÜYÜTME</h3>
+        <ul>
+          <li>Mind-muscle connection: Her tekrarda kalçayı sıktığını hisset</li>
+          <li>Hip thrust'ta üstte 1-2sn bekle (peak contraction)</li>
+          <li>Glute odaklı kal ama quad çalışmaktan korkma — güçlü bacak = güzel şekil</li>
+          <li>Aktivasyon bantlarını asla atlama — kalça uyanmazsa quad devralır</li>
+          <li>Progressive overload: Her hafta ya ağırlık ya tekrar artır</li>
+          <li>Hip thrust hedefi: 20kg → 30kg → 50kg (3 ayda) — 70kg 6+ aylık hedef</li>
+        </ul>
+      </div>
+      <div class="note-card">
+        <h3>CORE & ABS</h3>
+        <ul>
+          <li>Core = sadece abs değil: oblikler, transversus, erector spinae hepsi</li>
+          <li>Anti-hareket (plank, pallof) = fonksiyonel core kuvveti</li>
+          <li>Abs görünürlüğü: %18-22 vücut yağ oranı hedefle</li>
+          <li>Nefes: Ağır hareketlerde nefesi ver, core'u brace et</li>
+          <li>Hedef: Ay 3 sonunda kontrollü negatif dragon flag — tam versiyon 6+ ay</li>
+        </ul>
+      </div>
+      <div class="note-card">
+        <h3>BESLENME</h3>
+        <ul>
+          <li>Protein: 2.0 g/kg → günde ~105g (recomp için optimal)</li>
+          <li>Kalorik döngü: Antrenman +150 kcal, dinlenme −300 kcal</li>
+          <li>Su: Günde 2-2.5 litre + antrenman günlerinde +500ml</li>
+          <li>Antrenman öncesi: Karb ağırlıklı öğün (1-2 saat önce)</li>
+          <li>Antrenman sonrası: Protein + karb (30-60dk içinde)</li>
+          <li>Detaylı plan: <a href="#nutrition" style="color:var(--green)">Beslenme Protokolü</a></li>
+        </ul>
+      </div>
+      <div class="note-card">
+        <h3>HAFTALIK PLAN</h3>
+        <ul>
+          <li>Pazartesi: Gün 1 (Glute & Hamstring)</li>
+          <li>Salı: Gün 2 (Core & Üst Vücut)</li>
+          <li>Çarşamba: DİNLENME / hafif yürüyüş / yoga</li>
+          <li>Perşembe: Gün 3 (Glute & Hafif Quad)</li>
+          <li>Cuma: Gün 4 (Full Body + Core)</li>
+          <li>Cumartesi-Pazar: DİNLENME, aktif toparlanma</li>
+        </ul>
+      </div>
+      <div class="note-card">
+        <h3>İLERLEME TAKİBİ</h3>
+        <ul>
+          <li>Her 2 haftada bir ağırlıkları not al</li>
+          <li>Ayda bir fotoğraf çek (ön, yan, arka)</li>
+          <li>Kalça ölçüsü: Ayda 1cm büyüme gerçekçi hedef</li>
+          <li>Uyku: Minimum 7-8 saat — kas onarımı uykuda</li>
+          <li>Deload (Hafta 4, 8, 12): Aynı egzersizler, ağırlık %40-50 düşür, set sayısını yarıya indir, RPE 5-6'da tut — vücut toparlanır, sonraki ay daha güçlü başlarsın</li>
+        </ul>
+      </div>
+      <div class="note-card">
+        <h3>DİNLENME SÜRELERİ</h3>
+        <ul>
+          <li>Compound (squat, thrust, DL): 90-120 saniye</li>
+          <li>İzolasyon (curl, abduction): 60 saniye</li>
+          <li>Core: 45-60 saniye</li>
+          <li>Süpersetler: Aralarında 0, setler arası 90sn</li>
+          <li>Finisher: Minimum dinlenme, pump odaklı</li>
+        </ul>
+      </div>
+      <div class="note-card">
+        <h3>RPE REHBERİ</h3>
+        <ul>
+          <li>RPE 5-6 = Aktivasyon, ısınma — rahat, 4-5 tekrar daha yapabilirsin</li>
+          <li>RPE 7 = Orta zorluk — 3 tekrar rezervde</li>
+          <li>RPE 8 = Zor ama kontrollü — 2 tekrar daha yapabilirsin</li>
+          <li>RPE 9 = Çok zor — sadece 1 tekrar daha yapabilirsin</li>
+          <li>RPE 10 = Maksimum efor — son damla, daha fazlası yok</li>
+          <li>Form bozulursa RPE çok yüksek demek — ağırlığı düşür</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ BESLENME ═══════ -->
+<section id="nutrition">
+  <div class="container">
+    <h2>BESLENME PROTOKOLÜ</h2>
+    <p>Vücut ölçülerine göre <strong>body recomposition</strong> stratejisi — kalça hipertrofisi için hafif kalori fazlası, karın yağı azaltımı için kalorik döngü. Makrolar bilimsel literatüre göre optimize edilmiştir.</p>
+
+    <div class="info-box" style="border-left-color:var(--green)">
+      <p><strong>Strateji: Kalorik Döngü (Calorie Cycling)</strong><br>
+      Antrenman günlerinde hafif kalori fazlası → kas yapımını destekle. Dinlenme günlerinde hafif defisit → yağ yakımını teşvik et. Bu yöntem, düz defisit veya düz fazlaya göre body recomposition için daha etkilidir (Tinsley et al., 2019).</p>
+    </div>
+
+    <div class="nutrition-box">
+      <h3 style="color:var(--green);margin-top:0">TDEE Hesaplama</h3>
+      <p><strong>Bazal Metabolizma (BMR):</strong> Mifflin-St Jeor formülü: 10×52 + 6.25×160 − 5×25 − 161 = <strong>~1,234 kcal</strong></p>
+      <p><strong>Aktivite Faktörü:</strong> 1.55 (haftada 4 gün ağırlık antrenmanı) → TDEE ≈ <strong>1,913 kcal</strong></p>
+      <p><strong>Antrenman günü:</strong> TDEE + 150 kcal (hafif surplus) = ~1,800 kcal (yuvarlama ile)<br>
+      <strong>Dinlenme günü:</strong> TDEE − 300 kcal (hafif defisit) = ~1,500 kcal</p>
+      <p style="margin:0"><strong>Haftalık ortalama:</strong> (4×1800 + 3×1500) ÷ 7 = ~1,671 kcal/gün → hafif defisit, karın yağı azalır ve kaslar beslenir.</p>
+    </div>
+
+    <h3>Antrenman Günü Makroları</h3>
+    <p>Kalça hipertrofisi için yeterli protein + kas glikojen depoları için yüksek karbonhidrat.</p>
+    <div class="macro-grid">
+      <div class="macro-item kcal"><div class="macro-val">1800</div><div class="macro-label">Kalori</div></div>
+      <div class="macro-item protein"><div class="macro-val">105g</div><div class="macro-label">Protein</div></div>
+      <div class="macro-item carb"><div class="macro-val">215g</div><div class="macro-label">Karb.</div></div>
+      <div class="macro-item fat"><div class="macro-val">55g</div><div class="macro-label">Yağ</div></div>
+    </div>
+    <div class="info-box" style="border-left-color:var(--rose)">
+      <p><strong>Protein hedefi:</strong> 2.0 g/kg = 104g → ~105g. Kalça hipertrofisi ve body recomp için 1.6-2.2 g/kg optimal (Morton et al., 2018). Kadınlarda protein sentez oranı erkeklere yakın — düşük dozlama hatası yapma.</p>
+    </div>
+
+    <h3>Dinlenme Günü Makroları</h3>
+    <p>Karbonhidrat düşürülür (antrenman yok = glikojen ihtiyacı az), protein ve yağ korunur.</p>
+    <div class="macro-grid">
+      <div class="macro-item kcal"><div class="macro-val">1500</div><div class="macro-label">Kalori</div></div>
+      <div class="macro-item protein"><div class="macro-val">100g</div><div class="macro-label">Protein</div></div>
+      <div class="macro-item carb"><div class="macro-val">150g</div><div class="macro-label">Karb.</div></div>
+      <div class="macro-item fat"><div class="macro-val">50g</div><div class="macro-label">Yağ</div></div>
+    </div>
+
+    <h3>Örnek Öğün Planı — Antrenman Günü (~1800 kcal)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Öğün</th><th>İçerik</th><th>Kcal</th><th>P</th><th>K</th><th>Y</th></tr></thead>
+        <tbody>
+          <tr><td>Kahvaltı</td><td>Pirinç unu pankek (50g pirinç unu + 1 yumurta + 1 muz, ezilmiş) + 10g bal</td><td>~380</td><td>14g</td><td>62g</td><td>9g</td></tr>
+          <tr><td>Ara Öğün</td><td>Protein smoothie: 25g whey + 150ml süt + 1 muz + 5g fıstık ezmesi</td><td>~280</td><td>28g</td><td>32g</td><td>6g</td></tr>
+          <tr><td>Öğle</td><td>120g tavuk göğsü + 80g pirinç (pişmiş) + salata + 1 tatlı kaşığı zeytinyağı</td><td>~420</td><td>35g</td><td>45g</td><td>10g</td></tr>
+          <tr><td>Pre-Workout</td><td>Pirinç unu muhallebisi (30g pirinç unu + 150ml süt + 5g bal) + 1 muz</td><td>~290</td><td>8g</td><td>55g</td><td>4g</td></tr>
+          <tr><td>Post-Workout</td><td>25g whey protein + 30g pirinç unu (shake) + 5g bal</td><td>~250</td><td>24g</td><td>30g</td><td>2g</td></tr>
+          <tr><td>Akşam</td><td>100g somon + sebze sote + 60g bulgur</td><td>~380</td><td>28g</td><td>32g</td><td>14g</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Örnek Öğün Planı — Dinlenme Günü (~1500 kcal)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Öğün</th><th>İçerik</th><th>Kcal</th><th>P</th><th>K</th><th>Y</th></tr></thead>
+        <tbody>
+          <tr><td>Kahvaltı</td><td>2 yumurta + pirinç unu bazlama (40g pirinç unu + su, tavada) + domates</td><td>~310</td><td>18g</td><td>28g</td><td>13g</td></tr>
+          <tr><td>Ara Öğün</td><td>200g Yoğurt + 10g chia tohumu + 5g bal</td><td>~180</td><td>15g</td><td>14g</td><td>7g</td></tr>
+          <tr><td>Öğle</td><td>120g tavuk + 80g kinoa + bol yeşillik + limon sos</td><td>~400</td><td>35g</td><td>40g</td><td>10g</td></tr>
+          <tr><td>Ara Öğün</td><td>Protein bar: 20g whey + 20g pirinç unu + 10g fıstık ezmesi (karıştır, buzdolabı)</td><td>~210</td><td>20g</td><td>18g</td><td>6g</td></tr>
+          <tr><td>Akşam</td><td>150g balık (levrek/çipura) + sebze sote + küçük salata</td><td>~320</td><td>30g</td><td>12g</td><td>12g</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Protein Tozu & Pirinç Unu Tarifleri</h3>
+    <p>Elindeki malzemelerle kolayca yapabileceğin yüksek proteinli tarifler.</p>
+
+    <div class="recipe-card" onclick="this.classList.toggle('open')">
+      <div class="recipe-header">
+        <h4>Pirinç Unu Protein Pankek</h4>
+        <span class="recipe-meta">~380 kcal · P:30g · K:48g · Y:6g · 10dk</span>
+        <span class="arrow">&#9662;</span>
+      </div>
+      <div class="recipe-body">
+        <ol class="recipe-steps">
+          <li><strong>50g pirinç unu</strong> + <strong>25g whey protein</strong> + 1 yumurta + 100ml süt karıştır</li>
+          <li>1 muz ez, hamura ekle. Kıvam akışkan olsun (gerekirse su ekle)</li>
+          <li>Yapışmaz tavada az yağ ile orta ateşte her yüzünü 2dk pişir</li>
+          <li>Üzerine 5g bal veya muz dilimleri ile servis et</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="recipe-card" onclick="this.classList.toggle('open')">
+      <div class="recipe-header">
+        <h4>Post-Workout Pirinç Pudingi</h4>
+        <span class="recipe-meta">~290 kcal · P:26g · K:38g · Y:3g · 5dk</span>
+        <span class="arrow">&#9662;</span>
+      </div>
+      <div class="recipe-body">
+        <ol class="recipe-steps">
+          <li><strong>30g pirinç unu</strong> + 200ml süt tencerede karıştırarak ısıt</li>
+          <li>Koyulaşınca ocaktan al, biraz soğusun (60°C altı)</li>
+          <li><strong>25g whey protein</strong> ekle, hızla çırp (topak olmaması için)</li>
+          <li>5g bal + tarçın ile karıştır. Sıcak veya soğuk ye</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="recipe-card" onclick="this.classList.toggle('open')">
+      <div class="recipe-header">
+        <h4>No-Bake Protein Bar</h4>
+        <span class="recipe-meta">~210 kcal · P:20g · K:18g · Y:6g · 5dk</span>
+        <span class="arrow">&#9662;</span>
+      </div>
+      <div class="recipe-body">
+        <ol class="recipe-steps">
+          <li><strong>25g whey</strong> + <strong>25g pirinç unu</strong> + 15g fıstık ezmesi + 10g bal karıştır</li>
+          <li>1-2 yemek kaşığı su ekleyerek hamur kıvamına getir</li>
+          <li>Bar şekli ver, streç file ile sar</li>
+          <li>Buzdolabında 1 saat beklet. 3-4 güne kadar sakla</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="recipe-card" onclick="this.classList.toggle('open')">
+      <div class="recipe-header">
+        <h4>Pirinç Unu Wrap / Bazlama</h4>
+        <span class="recipe-meta">~150 kcal · P:4g · K:32g · Y:1g · 8dk</span>
+        <span class="arrow">&#9662;</span>
+      </div>
+      <div class="recipe-body">
+        <ol class="recipe-steps">
+          <li><strong>50g pirinç unu</strong> + 80ml su + bir tutam tuz karıştır</li>
+          <li>Yapışmaz tavada ince yayarak her yüzünü 1-2dk pişir</li>
+          <li>İçine tavuk, sebze veya yumurta koyarak wrap yap</li>
+          <li>Glutensiz, hafif ve hızlı bir karb kaynağı!</li>
+        </ol>
+      </div>
+    </div>
+
+    <h3>Haftalık Alışveriş Listesi</h3>
+    <p>Bir haftalık beslenme planına göre hazırlanmış market listesi. Toplu alarak hem zamandan hem paradan tasarruf et.</p>
+
+    <div class="shop-grid">
+      <div class="shop-card protein-c">
+        <h4>Protein</h4>
+        <ul>
+          <li><strong>Tavuk göğsü</strong> — 800g</li>
+          <li><strong>Somon fileto</strong> — 300g</li>
+          <li><strong>Balık</strong> (levrek/çipura) — 400g</li>
+          <li><strong>Yumurta</strong> — 12-14 adet</li>
+          <li><strong>Yoğurt</strong> — 1 kg</li>
+          <li><strong>Whey protein</strong></li>
+        </ul>
+      </div>
+      <div class="shop-card carb-c">
+        <h4>Karbonhidrat</h4>
+        <ul>
+          <li><strong>Pirinç unu</strong></li>
+          <li><strong>Pirinç</strong> — 500g</li>
+          <li><strong>Bulgur</strong> — 300g</li>
+          <li><strong>Kinoa</strong> — 200g</li>
+          <li><strong>Muz</strong> — 7-8 adet</li>
+          <li><strong>Yulaf</strong> — 250g</li>
+          <li><strong>Bal</strong></li>
+        </ul>
+      </div>
+      <div class="shop-card fat-c">
+        <h4>Sağlıklı Yağ</h4>
+        <ul>
+          <li><strong>Zeytinyağı</strong> (sızma)</li>
+          <li><strong>Fıstık ezmesi</strong></li>
+          <li><strong>Chia tohumu</strong></li>
+          <li><strong>Avokado</strong></li>
+          <li><strong>Badem</strong></li>
+          <li><strong>Süt</strong> — 2 litre</li>
+        </ul>
+      </div>
+      <div class="shop-card veggie-c">
+        <h4>Sebze & Meyve</h4>
+        <ul>
+          <li><strong>Brokoli</strong> — 500g</li>
+          <li><strong>Ispanak</strong> — 300g</li>
+          <li><strong>Domates</strong> — 500g</li>
+          <li><strong>Salatalık</strong> — 3-4 adet</li>
+          <li><strong>Yeşillik</strong> (roka, marul)</li>
+          <li><strong>Limon</strong> — 3 adet</li>
+          <li><strong>Elma</strong> — 3-4 adet</li>
+          <li><strong>Çilek</strong> — 250g</li>
+        </ul>
+      </div>
+      <div class="shop-card other-c">
+        <h4>Diğer</h4>
+        <ul>
+          <li><strong>Tarçın</strong> (toz)</li>
+          <li><strong>Tuz, karabiber</strong></li>
+          <li><strong>Pul biber, kekik</strong></li>
+          <li><strong>Streç film</strong> (protein bar için)</li>
+          <li><strong>Granola</strong> — 200g</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="info-box" style="border-left-color:var(--purple)">
+      <p><strong>Alışveriş İpucu:</strong> Tavuk ve balığı toplu al, porsiyonlara böl, buzdolabında dondur. Hafta başı pirinç/bulgur/kinoa toplu pişir (meal prep) — zamandan çok tasarruf eder. Muz çok olgunlaşırsa dilimle, dondur → smoothie için mükemmel.</p>
+    </div>
+
+    <h3>Kalori Ayarlama Kuralları</h3>
+    <div class="nutrition-box">
+      <div class="calorie-rule">
+        <div class="rule-icon">+</div>
+        <div class="rule-text"><strong>Kilo düşüyorsa (>0.3kg/hafta):</strong> Karbonhidratı 25g artır (antrenman günlerinde). Kas kaybı riski var.</div>
+      </div>
+      <div class="calorie-rule">
+        <div class="rule-icon">−</div>
+        <div class="rule-text"><strong>Kilo artıyorsa (>0.2kg/hafta):</strong> Dinlenme günü karbını 20g azalt. Haftalık ortalama ile takip et.</div>
+      </div>
+      <div class="calorie-rule">
+        <div class="rule-icon">→</div>
+        <div class="rule-text"><strong>Kalça büyüyor, bel sabit:</strong> Mükemmel recomp! Değişiklik yapma, devam et.</div>
+      </div>
+      <div class="calorie-rule">
+        <div class="rule-icon">!</div>
+        <div class="rule-text"><strong>Bel artıyorsa:</strong> Tüm günlerden 100 kcal düş (karbdan). Haftada 2×30dk yürüyüş ekle.</div>
+      </div>
+      <div class="calorie-rule">
+        <div class="rule-icon">*</div>
+        <div class="rule-text"><strong>Güç düşüyorsa:</strong> Defisit fazla olabilir. Pre-workout karbını 20g artır. Uyku kontrolü yap (min 7 saat).</div>
+      </div>
+    </div>
+
+    <div class="hydration-box">
+      <h4>Hidrasyon</h4>
+      <p>Günde <strong>2-2.5 litre su</strong> (52 kg × 35-40 ml/kg). Antrenman günlerinde +500ml ekle. Dehidrasyon kas performansını %10-20 düşürür (Cheuvront & Kenefick, 2014). Kafein içiyorsan +200ml ekle. İdrar rengi açık sarı = yeterli.</p>
+    </div>
+
+    <div class="info-box" style="border-left-color:var(--accent)">
+      <p><strong>Kritik Beslenme Notları:</strong><br>
+      → Protein dağılımı: Günde 4-5 öğünde 20-30g protein (leusin eşiği 2-3g her öğünde)<br>
+      → Pre-workout: Antrenmandan 1-2 saat önce karb ağırlıklı öğün (kas glikojen = performans)<br>
+      → Post-workout: 30-60dk içinde protein + karb (kas protein sentezi penceresi)<br>
+      → Yağ kalitesi: Doymuş yağ <%10, omega-3 kaynakları tercih et (somon, ceviz, chia)<br>
+      → Lif: Günde 25-30g (sindirim, tokluk, bağırsak sağlığı). Sebze-meyve-tam tahıl ile</p>
+    </div>
+
+    <div class="refs">
+      <h4>Beslenme Referansları</h4>
+      <p>Morton RW, et al. (2018). A systematic review of protein supplementation on resistance training-induced gains. Br J Sports Med, 52(6):376-384.</p>
+      <p>Tinsley GM, et al. (2019). Time-restricted feeding plus resistance training: effects on body composition. Obesity, 27(4):628-636.</p>
+      <p>Mifflin MD, et al. (1990). A new predictive equation for resting energy expenditure. Am J Clin Nutr, 51(2):241-247.</p>
+      <p>Cheuvront SN, Kenefick RW. (2014). Dehydration: Physiology, assessment, and performance effects. Compr Physiol, 4(1):257-285.</p>
+      <p>Iraki J, et al. (2019). Nutrition recommendations for bodybuilders in the off-season. J Int Soc Sports Nutr, 16:12.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ SUPPLEMENT ═══════ -->
+<section id="supps">
+  <div class="container">
+    <span class="section-label orange">Kişisel Protokol</span>
+    <h2>SUPPLEMENT PROTOKOLÜ</h2>
+    <p>Aktif olarak kullandığın micro besin ve supplement stack'in. Macro takviye olarak protein tozu kullanılıyor, micro besinler aşağıda.</p>
+
+    <h3>Macro Takviye</h3>
+    <div class="supp-wrap">
+      <div class="supp-header">Protein & Karbonhidrat</div>
+      <div class="supp-item">
+        <span class="supp-name">Whey Protein</span>
+        <span class="supp-dose">25 g/servis</span>
+        <span class="supp-note">Post-workout veya günlük protein hedefini (105g) tamamlamak için. Pirinç unu ile pankek, muhallebi veya protein bar tariflerinde kullan. Kas protein sentezini ~2.5 kat artırır (leusin eşiği ~2g/öğün).</span>
+      </div>
+      <div class="supp-item">
+        <span class="supp-name">Pirinç Unu</span>
+        <span class="supp-dose">30-50 g/öğün</span>
+        <span class="supp-note">Glutensiz, hafif sindirilen karbonhidrat kaynağı. Pre-workout muhallebi, pankek, wrap veya bazlama olarak kullan. Protein tozu ile kombinasyonu mükemmel. ~360 kcal/100g, çoğunluğu karb.</span>
+      </div>
+    </div>
+
+    <h3>Micro Besinler — Sabah (Kahvaltıdan Sonra)</h3>
+    <div class="supp-wrap">
+      <div class="supp-header">Gündüz Protokolü</div>
+      <div class="supp-item">
+        <span class="supp-name">Magnezyum Malat</span>
+        <span class="supp-dose">200 mg</span>
+        <span class="supp-note">Malik asit + magnezyum kombinasyonu. Enerji üretiminde (Krebs döngüsü) doğrudan rol oynar. Kas yorgunluğunu azaltır, egzersiz performansını destekler. Sitrat ile birlikte gündüz almak ideal — enerji desteği sağlar.</span>
+      </div>
+      <div class="supp-item">
+        <span class="supp-name">Çinko + Bakır</span>
+        <span class="supp-dose">15mg Zn / 1-2mg Cu</span>
+        <span class="supp-note">Birlikte almak önemli — yüksek doz çinko bakır emilimini engeller. Çinko: bağışıklık, protein sentezi, hormon dengesi. Bakır: demir metabolizması, bağ doku oluşumu, antioksidan (SOD enzimi). Aktif kadınlarda çinko eksikliği yaygın.</span>
+      </div>
+      <div class="supp-item">
+        <span class="supp-name">L-Sitrülin + Koenzim Q10</span>
+        <span class="supp-dose">6-8g Cit / 100mg CoQ10</span>
+        <span class="supp-note">L-Sitrülin: L-Arjinin'den üstün NO öncüsü — karaciğerde yıkılmaz, biyoyararlanımı çok daha yüksek. Damar genişlemesi, kas kan akışı artar, antrenman pump'ını destekler. CoQ10: Mitokondriyal enerji üretimi, güçlü antioksidan. Pre-workout olarak alınabilir.</span>
+      </div>
+      <div class="supp-item">
+        <span class="supp-name">Ginseng G115 (Opsiyonel)</span>
+        <span class="supp-dose">100 mg</span>
+        <span class="supp-note">Standardize Panax ginseng ekstresi (G115 = %4 ginsenosid). Performans kanıtları karışık — opsiyonel takviye. Adaptojenik etki: stres direncini yükseltir. Kullanırsan: 8-12 hafta, 4 hafta ara ver. Sabah almak ideal.</span>
+      </div>
+    </div>
+
+    <h3>Micro Besinler — Gece</h3>
+    <div class="supp-wrap">
+      <div class="supp-header">Yatmadan Önce (30-60dk)</div>
+      <div class="supp-item">
+        <span class="supp-name">Magnezyum Bisglisinat</span>
+        <span class="supp-dose">200-300 mg</span>
+        <span class="supp-note">En iyi emilen ve en yumuşak magnezyum formu — mide yapmaz. Glisin aminoasidi eklenen bonus: GABA reseptörlerini aktive eder → sakinleştirici etki, uyku kalitesini artırır. Kas onarımı uykuda olur, bu yüzden gece almak stratejik. Kas kramplarını önler, sinir sistemi recovery'sini destekler.</span>
+      </div>
+    </div>
+
+    <div class="info-box" style="border-left-color:var(--green)">
+      <p><strong>Günlük Zamanlama Özeti:</strong><br>
+      <strong>Sabah (kahvaltıdan sonra):</strong> Magnezyum Malat + Çinko/Bakır + L-Sitrülin + CoQ10<br>
+      <strong>Post-Workout:</strong> Whey Protein (25g) + Pirinç unu karışımı<br>
+      <strong>Gece (yatmadan 30-60dk önce):</strong> Magnezyum Bisglisinat</p>
+    </div>
+
+    <div class="info-box" style="border-left-color:var(--accent)">
+      <p><strong>Neden 2 Farklı Magnezyum?</strong> Her form farklı iş görür. <strong>Malat</strong> → enerji üretimi + kas performansı (sabah ideal). <strong>Bisglisinat</strong> → uyku + sinir sistemi recovery (gece ideal). Toplam Mg alımı ~400-500mg = güvenli üst limit dahilinde ve aktif kadın için optimal. CRN güvenli takviye limiti 500mg/gün.</p>
+    </div>
+
+    <div class="refs">
+      <h4>Bilimsel Referanslar</h4>
+      <p>Zhang Y, et al. (2017). Association of magnesium intake with sleep duration and sleep quality. Sleep, 40(Suppl 1):A174.</p>
+      <p>Abbasi B, et al. (2012). The effect of magnesium supplementation on primary insomnia in elderly. J Res Med Sci, 17(12):1161-1169.</p>
+      <p>Prasad AS. (2008). Zinc in human health: Effect of zinc on immune cells. Mol Med, 14(5-6):353-357.</p>
+      <p>Reay JL, et al. (2005). Single doses of Panax ginseng (G115) reduce blood glucose levels and improve cognitive performance. J Psychopharmacol, 19(4):357-365.</p>
+      <p>Gonzalez AM, Trexler ET. (2020). Effects of Citrulline Supplementation on Exercise Performance: A Review. J Strength Cond Res, 34(5):1480-1495.</p>
+      <p>Cooke M, et al. (2008). Effects of acute and 14-day coenzyme Q10 supplementation on exercise performance. J Int Soc Sports Nutr, 5:8.</p>
+      <p>Morton RW, et al. (2018). Protein supplementation on resistance training-induced gains. Br J Sports Med, 52(6):376-384.</p>
+      <p>Turnlund JR. (1998). Human whole-body copper metabolism. Am J Clin Nutr, 67(5 Suppl):960S-964S.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ TRACKER ═══════ -->
+<section id="tracker">
+  <div class="container">
+    <span class="section-label pink">Günlük</span>
+    <h2>ANTRENMAN TAKİP</h2>
+    <p>Ay ve gün seç, ağırlık ve tekrarlarını gir, kaydet. Tüm geçmişin burada kalır.</p>
+
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="switchTab('log')">Antrenman Gir</button>
+      <button class="tab-btn" onclick="switchTab('history')">Geçmiş</button>
+      <button class="tab-btn" onclick="switchTab('body')">Vücut Ölçüm</button>
+      <button class="tab-btn" onclick="switchTab('stats')">İstatistik</button>
+    </div>
+
+    <!-- TAB: LOG -->
+    <div id="tab-log" class="tab-content active">
+      <div class="tracker-controls">
+        <select id="weekSelect"></select>
+        <select id="monthSelect">
+          <option value="m1">Ay 1 — Temel</option>
+          <option value="m2">Ay 2 — Hacim</option>
+          <option value="m3">Ay 3 — Zirve</option>
+        </select>
+        <select id="daySelect">
+          <option value="gun1">Gün 1 — Glute & Ham</option>
+          <option value="gun2">Gün 2 — Core & Üst</option>
+          <option value="gun3">Gün 3 — Glute & Quad</option>
+          <option value="gun4">Gün 4 — Full Body</option>
+        </select>
+        <button onclick="saveWorkout()">Kaydet</button>
+      </div>
+      <div id="logArea"></div>
+    </div>
+
+    <!-- TAB: HISTORY -->
+    <div id="tab-history" class="tab-content">
+      <div class="tracker-controls">
+        <select id="histFilter">
+          <option value="all">Tüm Günler</option>
+          <option value="gun1">Gün 1 — Glute & Ham</option>
+          <option value="gun2">Gün 2 — Core & Üst</option>
+          <option value="gun3">Gün 3 — Glute & Quad</option>
+          <option value="gun4">Gün 4 — Full Body</option>
+        </select>
+        <button class="danger" onclick="clearHistory()">Geçmişi Temizle</button>
+      </div>
+      <div id="historyArea"></div>
+    </div>
+
+    <!-- TAB: BODY -->
+    <div id="tab-body" class="tab-content">
+      <div class="body-page">
+        <div class="body-week-selector">
+          <select id="bodyWeekSelect"></select>
+          <button class="body-save-btn" onclick="saveBody()">💾 Kaydet</button>
+        </div>
+
+        <div class="body-cards">
+          <div class="body-card main">
+            <div class="body-card-icon">⚖️</div>
+            <div class="body-card-info">
+              <label>Kilo</label>
+              <div class="body-input-wrap">
+                <input type="number" id="bodyWeight" step="0.1" placeholder="50.0" inputmode="decimal" onfocus="this.select()">
+                <span class="body-unit">kg</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="body-card">
+            <div class="body-card-icon">🍑</div>
+            <div class="body-card-info">
+              <label>Kalça</label>
+              <div class="body-input-wrap">
+                <input type="number" id="bodyHip" step="0.5" placeholder="90" inputmode="decimal" onfocus="this.select()">
+                <span class="body-unit">cm</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="body-card">
+            <div class="body-card-icon">📏</div>
+            <div class="body-card-info">
+              <label>Bel</label>
+              <div class="body-input-wrap">
+                <input type="number" id="bodyWaist" step="0.5" placeholder="65" inputmode="decimal" onfocus="this.select()">
+                <span class="body-unit">cm</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="body-card">
+            <div class="body-card-icon">🦵</div>
+            <div class="body-card-info">
+              <label>Bacak</label>
+              <div class="body-input-wrap">
+                <input type="number" id="bodyLeg" step="0.5" placeholder="52" inputmode="decimal" onfocus="this.select()">
+                <span class="body-unit">cm</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="body-card">
+            <div class="body-card-icon">💪</div>
+            <div class="body-card-info">
+              <label>Kol</label>
+              <div class="body-input-wrap">
+                <input type="number" id="bodyArm" step="0.5" placeholder="28" inputmode="decimal" onfocus="this.select()">
+                <span class="body-unit">cm</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="body-card">
+            <div class="body-card-icon">👗</div>
+            <div class="body-card-info">
+              <label>Göğüs</label>
+              <div class="body-input-wrap">
+                <input type="number" id="bodyChest" step="0.5" placeholder="85" inputmode="decimal" onfocus="this.select()">
+                <span class="body-unit">cm</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="bodyHistory"></div>
+      </div>
+    </div>
+
+    <!-- TAB: STATS -->
+    <div id="tab-stats" class="tab-content">
+      <div id="statsArea"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ TRACKER FLOATING BAR ═══════ -->
+<div class="trk-floating-bar" id="trkFloatingBar">
+  <button class="trk-timer-btn" id="trkTimerBtn" onclick="toggleTimer()">⏱ Dinlenme</button>
+  <button class="trk-save-btn" onclick="saveWorkout()">Kaydet 💾</button>
+</div>
+
+<div class="toast" id="toast">Kaydedildi!</div>
+
+<!-- ═══════ BOTTOM NAV BAR (Mobile) ═══════ -->
+<nav class="bottom-nav">
+  <div class="bottom-nav-inner">
+    <button class="bottom-nav-item active" onclick="switchView('today')" data-view="today">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      <span>Bugun</span>
+    </button>
+    <button class="bottom-nav-item" onclick="switchView('nutrition')" data-view="nutrition">
+      <svg viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 010 8h-1M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8zM6 1v3M10 1v3M14 1v3"/></svg>
+      <span>Beslenme</span>
+    </button>
+    <button class="bottom-nav-item" onclick="switchView('tracker')" data-view="tracker">
+      <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+      <span>Gunluk</span>
+    </button>
+    <button class="bottom-nav-item" onclick="toggleSidebar()" data-view="library">
+      <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+      <span>Kutuphanem</span>
+    </button>
+  </div>
+</nav>
+
+<!-- ═══════ FLOATING ACTION BUTTON ═══════ -->
+<button class="fab" onclick="switchView('tracker')" aria-label="Antrenman Kaydet">
+  <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+</button>
+
+<!-- ═══════ FOOTER ═══════ -->
+<div class="footer">
+  <div class="container">
+    <p style="font-size:16px;color:#fff;font-weight:600;margin-bottom:8px">Başarılar!</p>
+    <p>Sculpt & Core Programı · 12 Hafta · Glute Dönüşüm</p>
+  </div>
+</div>
+
+<script>
+// ═══════ EXERCISE DATA ═══════
+const exercises = {
+  m1: {
+    gun1: [
+      {name:"Banded Glute Bridge",sets:3,reps:"15",rpe:"5-6"},
+      {name:"Banded Clamshell",sets:3,reps:"15/bacak",rpe:"5-6"},
+      {name:"Monster Walk",sets:2,reps:"20 adım",rpe:"5-6"},
+      {name:"Hip Thrust (Barbell)",sets:4,reps:"10-12",rpe:"7-8"},
+      {name:"Romanian Deadlift (RDL)",sets:4,reps:"10-12",rpe:"7-8"},
+      {name:"Bulgarian Split Squat",sets:3,reps:"10/bacak",rpe:"7-8"},
+      {name:"Lying Leg Curl",sets:3,reps:"12",rpe:"8"},
+      {name:"Banded Glute Kickback",sets:2,reps:"20/bacak",rpe:"8-9"}
+    ],
+    gun2: [
+      {name:"Dead Bug",sets:3,reps:"10/taraf",rpe:"6"},
+      {name:"Cable Pallof Press",sets:3,reps:"12/taraf",rpe:"7"},
+      {name:"Hanging Leg Raise",sets:3,reps:"10",rpe:"7-8"},
+      {name:"Ab Wheel Rollout",sets:3,reps:"8-10",rpe:"7-8"},
+      {name:"Plank",sets:3,reps:"30-45sn",rpe:"7"},
+      {name:"Lat Pulldown",sets:3,reps:"12",rpe:"7-8"},
+      {name:"Seated Cable Row",sets:3,reps:"12",rpe:"7-8"},
+      {name:"DB Shoulder Press",sets:3,reps:"10",rpe:"7-8"},
+      {name:"Face Pull",sets:3,reps:"15",rpe:"7"}
+    ],
+    gun3: [
+      {name:"Banded Sumo Walk",sets:2,reps:"20 adım",rpe:"5-6"},
+      {name:"SL Glute Bridge",sets:2,reps:"12/bacak",rpe:"5-6"},
+      {name:"Sumo Squat (Goblet)",sets:4,reps:"12",rpe:"7-8"},
+      {name:"Smith Hip Thrust",sets:4,reps:"10-12",rpe:"7-8"},
+      {name:"Step Up (Yüksek Kutu)",sets:3,reps:"10/bacak",rpe:"7-8"},
+      {name:"Cable Hip Abduction",sets:3,reps:"15/bacak",rpe:"8"},
+      {name:"Leg Press (Yüksek Ayak)",sets:3,reps:"12",rpe:"7-8"},
+      {name:"Seated Leg Curl",sets:3,reps:"12",rpe:"8"},
+      {name:"Frog Pump",sets:2,reps:"25",rpe:"9"}
+    ],
+    gun4: [
+      {name:"Barbell Squat",sets:4,reps:"8-10",rpe:"7-8"},
+      {name:"Barbell Row",sets:4,reps:"10",rpe:"7-8"},
+      {name:"DB Bench Press",sets:3,reps:"10",rpe:"7-8"},
+      {name:"Overhead Press",sets:3,reps:"10",rpe:"7-8"},
+      {name:"Cable Woodchop",sets:3,reps:"12/taraf",rpe:"7"},
+      {name:"Reverse Crunch",sets:3,reps:"15",rpe:"7-8"},
+      {name:"Side Plank + Hip Dip",sets:3,reps:"10/taraf",rpe:"7"},
+      {name:"Farmer's Walk",sets:3,reps:"30m",rpe:"8"}
+    ]
+  },
+  m2: {
+    gun1: [
+      {name:"Banded Hip Thrust ısınma",sets:2,reps:"15",rpe:"5-6"},
+      {name:"Fire Hydrant + Kick",sets:2,reps:"10/bacak",rpe:"5-6"},
+      {name:"Hip Thrust AĞIR",sets:4,reps:"8-10",rpe:"8"},
+      {name:"RDL (Barbell)",sets:4,reps:"10",rpe:"8"},
+      {name:"Walking Lunge",sets:3,reps:"12/bacak",rpe:"8"},
+      {name:"Cable Pull-Through",sets:3,reps:"15",rpe:"7-8"},
+      {name:"Reverse Hyperextension",sets:3,reps:"12",rpe:"7-8"},
+      {name:"Leg Curl DROP SET",sets:3,reps:"10+8+6",rpe:"9"},
+      {name:"Banded Abduction",sets:3,reps:"20",rpe:"8-9"}
+    ],
+    gun2: [
+      {name:"Dead Bug (Ağırlıklı)",sets:3,reps:"10/taraf",rpe:"7"},
+      {name:"Pallof Press + Rotation",sets:3,reps:"10/taraf",rpe:"7-8"},
+      {name:"Hanging Leg Raise (Düz)",sets:3,reps:"10-12",rpe:"8"},
+      {name:"Ab Wheel (Uzun)",sets:3,reps:"10",rpe:"8"},
+      {name:"Plank (Ağırlıklı)",sets:3,reps:"30-45sn",rpe:"8"},
+      {name:"Lat Pulldown (Dar)",sets:4,reps:"10",rpe:"8"},
+      {name:"Seated Row (Geniş)",sets:4,reps:"10",rpe:"8"},
+      {name:"Arnold Press",sets:3,reps:"10",rpe:"8"},
+      {name:"Face Pull + Ext. Rot.",sets:3,reps:"15",rpe:"7"}
+    ],
+    gun3: [
+      {name:"Frog Pump",sets:2,reps:"20",rpe:"5-6"},
+      {name:"Sumo Deadlift",sets:4,reps:"8-10",rpe:"8"},
+      {name:"Smith Hip Thrust (Pause)",sets:4,reps:"10",rpe:"8"},
+      {name:"Cable Kickback",sets:3,reps:"12/bacak",rpe:"8"},
+      {name:"Leg Press (Tek Bacak)",sets:3,reps:"10/bacak",rpe:"8"},
+      {name:"Hip Abduction (15+10)",sets:3,reps:"15+10",rpe:"9"},
+      {name:"Lying Curl (4sn Neg.)",sets:3,reps:"10",rpe:"8"},
+      {name:"Glute Bridge 100 REP",sets:1,reps:"100",rpe:"9-10"}
+    ],
+    gun4: [
+      {name:"Barbell Squat (AĞIR)",sets:4,reps:"6-8",rpe:"8"},
+      {name:"Pendlay Row",sets:4,reps:"8",rpe:"8"},
+      {name:"Incline DB Press",sets:3,reps:"10",rpe:"7-8"},
+      {name:"OHP (Barbell)",sets:3,reps:"8",rpe:"8"},
+      {name:"Cable Woodchop (Hızlı)",sets:3,reps:"10/taraf",rpe:"7-8"},
+      {name:"Dragon Flag (Negatif)",sets:3,reps:"5-6",rpe:"8-9"},
+      {name:"Suitcase Carry",sets:3,reps:"30m/taraf",rpe:"7-8"},
+      {name:"Hollow Body Hold",sets:3,reps:"20-30sn",rpe:"8"}
+    ]
+  },
+  m3: {
+    gun1: [
+      {name:"Banded Hip Thrust ısınma",sets:2,reps:"12",rpe:"5-6"},
+      {name:"Hip Thrust HEAVY",sets:5,reps:"6-8",rpe:"8-9"},
+      {name:"Sumo Deadlift (AĞIR)",sets:4,reps:"6-8",rpe:"8-9"},
+      {name:"B-Stance Hip Thrust",sets:3,reps:"10/bacak",rpe:"8-9"},
+      {name:"RDL (Barbell)",sets:3,reps:"10",rpe:"8"},
+      {name:"Banded Glute Bridge",sets:3,reps:"20",rpe:"8"},
+      {name:"Hip Abduction (Myo-Rep)",sets:1,reps:"15+4x5",rpe:"9-10"}
+    ],
+    gun2: [
+      {name:"Hanging Windshield Wiper",sets:3,reps:"6-8/taraf",rpe:"9"},
+      {name:"Ab Wheel (Ayaktan)",sets:3,reps:"5-8",rpe:"9"},
+      {name:"Pallof Press (Overhead)",sets:3,reps:"10/taraf",rpe:"8"},
+      {name:"Dragon Flag (Negatif)",sets:3,reps:"5-8",rpe:"8-9"},
+      {name:"Weighted Pull-up/Pulldown",sets:4,reps:"6-8",rpe:"8-9"},
+      {name:"Row + Face Pull (SS)",sets:3,reps:"10+15",rpe:"8"},
+      {name:"Press + Lat Raise (SS)",sets:3,reps:"8+12",rpe:"8-9"},
+      {name:"Tricep + Bicep (SS)",sets:3,reps:"12+12",rpe:"8"}
+    ],
+    gun3: [
+      {name:"Smith Hip Thrust (1.5 Rep)",sets:4,reps:"8",rpe:"8-9"},
+      {name:"Cable Pull-Through (Tempo)",sets:3,reps:"12",rpe:"8"},
+      {name:"Curtsy Lunge",sets:3,reps:"10/bacak",rpe:"8-9"},
+      {name:"Cable Kickback",sets:3,reps:"12/bacak",rpe:"8"},
+      {name:"Hip Abduction",sets:3,reps:"15",rpe:"8-9"},
+      {name:"Leg Curl (Drop Set)",sets:3,reps:"10+8+6",rpe:"9-10"},
+      {name:"Frog Pump (Burnout)",sets:1,reps:"50",rpe:"10"}
+    ],
+    gun4: [
+      {name:"Barbell Squat (AĞIR)",sets:4,reps:"5-6",rpe:"8-9"},
+      {name:"Pendlay Row (AĞIR)",sets:4,reps:"6",rpe:"8-9"},
+      {name:"Incline Press + Push-up",sets:3,reps:"8+max",rpe:"9"},
+      {name:"OHP + Lat Raise (SS)",sets:3,reps:"6+12",rpe:"8-9"},
+      {name:"Dragon Flag (Negatif)",sets:3,reps:"5-8",rpe:"8-9"},
+      {name:"Woodchop + Rev.Crunch",sets:3,reps:"10+15",rpe:"8"},
+      {name:"Weighted Plank",sets:3,reps:"45-60sn",rpe:"8-9"},
+      {name:"Farmer's Walk (AĞIR)",sets:3,reps:"40m",rpe:"9"}
+    ]
+  }
+};
+
+const dayLabels = {gun1:"Gün 1 — Glute & Ham",gun2:"Gün 2 — Core & Üst",gun3:"Gün 3 — Glute & Quad",gun4:"Gün 4 — Full Body"};
+
+// ═══════ LOCAL STORAGE HELPERS ═══════
+function getData(key, fallback){try{return JSON.parse(localStorage.getItem('booty_'+key))||fallback}catch{return fallback}}
+function setData(key, val){localStorage.setItem('booty_'+key, JSON.stringify(val))}
+
+// ═══════ MONTH TABS ═══════
+function showMonth(n) {
+  document.querySelectorAll('.month-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.month-tab').forEach(t => { t.className = 'month-tab'; });
+  document.getElementById('month' + n).classList.add('active');
+  document.getElementById('tab' + n).classList.add('active-' + n);
+  if(window.innerWidth > 768){
+    document.getElementById('program').scrollIntoView({behavior:'smooth'});
+  }
+}
+
+function toggleDay(el) {
+  el.parentElement.classList.toggle('open');
+}
+
+// ═══════ SCHEDULE ═══════
+const schedule = {
+  1: {day:'gun1', label:'Glute & Hamstring', desc:'Kalça Ana Gün — Aktivasyon + Compound', emoji:'🍑', color:'rose'},
+  2: {day:'gun2', label:'Core & Üst Vücut', desc:'Abs + Sırt + Omuz', emoji:'💪', color:'orange'},
+  4: {day:'gun3', label:'Glute & Quad', desc:'Kalça İkinci Gün — Şekillendirme', emoji:'🦵', color:'coral'},
+  5: {day:'gun4', label:'Full Body', desc:'Genel Kuvvet + Core', emoji:'🔥', color:'blue'}
+};
+
+const monthLabels = {m1:'Ay 1 — Temel',m2:'Ay 2 — Hacim',m3:'Ay 3 — Zirve'};
+
+// ═══════ WEEK & MONTH MANAGEMENT ═══════
+function getCurrentWeek(){
+  return parseInt(getData('currentWeek', 1));
+}
+
+function setCurrentWeek(w){
+  setData('currentWeek', parseInt(w));
+  updateMonthDisplay();
+  renderTodayView();
+  const ws = document.getElementById('weekSelect');
+  if(ws) ws.value = w;
+}
+
+function getCurrentMonthKey(){
+  const w = getCurrentWeek();
+  if(w <= 4) return 'm1';
+  if(w <= 8) return 'm2';
+  return 'm3';
+}
+
+function updateMonthDisplay(){
+  const w = getCurrentWeek();
+  const el = document.getElementById('topbarMonth');
+  if(!el) return;
+  el.className = 'topbar-month';
+  if(w <= 4){el.textContent='AY 1';el.classList.add('m1')}
+  else if(w <= 8){el.textContent='AY 2';el.classList.add('m2')}
+  else{el.textContent='AY 3';el.classList.add('m3')}
+}
+
+// ═══════ INIT ═══════
+function init(){
+  const ws = document.getElementById('weekSelect');
+  const bws = document.getElementById('bodyWeekSelect');
+  const currentWeek = getCurrentWeek();
+  for(let i=1;i<=12;i++){
+    ws.innerHTML += `<option value="${i}" ${i===currentWeek?'selected':''}>Hafta ${i}</option>`;
+    bws.innerHTML += `<option value="${i}">Hafta ${i}</option>`;
+  }
+
+  // Auto-select today's workout day
+  const dayOfWeek = new Date().getDay();
+  const todaySchedule = schedule[dayOfWeek];
+  if(todaySchedule){
+    document.getElementById('daySelect').value = todaySchedule.day;
+  }
+
+  // Auto-select month
+  const monthKey = getCurrentMonthKey();
+  const monthSelect = document.getElementById('monthSelect');
+  if(monthSelect) monthSelect.value = monthKey;
+
+  renderLog();
+  document.getElementById('daySelect').addEventListener('change', renderLog);
+  document.getElementById('monthSelect').addEventListener('change', renderLog);
+  document.getElementById('weekSelect').addEventListener('change', renderLog);
+  document.getElementById('histFilter').addEventListener('change', renderHistory);
+}
+
+// ═══════ RENDER LOG (Desktop + Mobile card design) ═══════
+function renderLog(){
+  const day = document.getElementById('daySelect').value;
+  const month = document.getElementById('monthSelect').value;
+  const week = document.getElementById('weekSelect').value;
+  const exList = exercises[month]?.[day] || [];
+  const saved = getData('workouts', {});
+  const key = `w${week}_${month}_${day}`;
+  const existing = saved[key];
+
+  const prevKey = findPrevWorkout(day, month, week);
+  const prevData = prevKey ? saved[prevKey] : null;
+
+  const isMobile = window.innerWidth <= 768;
+
+  if(!isMobile){
+    // Desktop: original table format
+    let html = '<div class="log-table-wrap"><table class="log-table"><thead><tr><th>Egzersiz</th><th>Hedef</th><th>Setler (kg × tekrar)</th></tr></thead><tbody>';
+    exList.forEach((ex, ei) => {
+      html += `<tr><td class="exercise-name">${ex.name}${ex.rpe ? ' <span style="font-size:11px;color:var(--green);font-weight:400">RPE '+ex.rpe+'</span>' : ''}</td><td style="font-family:'JetBrains Mono',monospace;color:var(--text3);font-size:12px;white-space:nowrap">${ex.sets}×${ex.reps}</td><td><div class="set-group">`;
+      for(let s=0; s<ex.sets; s++){
+        const savedKg = existing?.[ei]?.[s]?.kg || '';
+        const savedReps = existing?.[ei]?.[s]?.reps || '';
+        html += `<div class="set-item"><span class="set-label">Set ${s+1}</span><input type="number" id="kg_${ei}_${s}" placeholder="kg" step="0.5" value="${savedKg}" inputmode="decimal"><input type="number" id="reps_${ei}_${s}" placeholder="rep" value="${savedReps}" inputmode="numeric"></div>`;
+      }
+      html += '</div></td></tr>';
+    });
+    html += '</tbody></table></div><div style="margin-top:16px"><button onclick="saveWorkout()" style="padding:12px 24px;border-radius:8px;background:var(--accent);color:#fff;border:none;font-size:15px;font-weight:600;cursor:pointer;font-family:DM Sans,sans-serif">💾 Kaydet</button></div>';
+    document.getElementById('logArea').innerHTML = html;
+    return;
+  }
+
+  // ─── MOBILE: New card-based design ───
+  let completedCount = 0;
+
+  let html = `
+    <div class="trk-header">
+      <div class="trk-day-info">
+        <div class="trk-day-badge">${dayLabels[day] || day}</div>
+        <div class="trk-meta">
+          <span>Hafta ${week}</span>
+          <span>${monthLabels[month] || month}</span>
+        </div>
+      </div>
+      <button class="trk-change-btn" onclick="document.getElementById('trkChangePanel').classList.toggle('open')">Degistir</button>
+    </div>
+
+    <div class="trk-change-panel" id="trkChangePanel">
+      <select onchange="document.getElementById('weekSelect').value=this.value;renderLog()">
+        ${Array.from({length:12},(_,i)=>`<option value="${i+1}" ${parseInt(week)===i+1?'selected':''}>Hafta ${i+1}</option>`).join('')}
+      </select>
+      <select onchange="document.getElementById('daySelect').value=this.value;renderLog()">
+        ${Object.entries(dayLabels).map(([k,v])=>`<option value="${k}" ${day===k?'selected':''}>${v.split(' — ')[0]}</option>`).join('')}
+      </select>
+      <select onchange="document.getElementById('monthSelect').value=this.value;renderLog()">
+        <option value="m1" ${month==='m1'?'selected':''}>Ay 1</option>
+        <option value="m2" ${month==='m2'?'selected':''}>Ay 2</option>
+        <option value="m3" ${month==='m3'?'selected':''}>Ay 3</option>
+      </select>
+    </div>
+
+    <div class="trk-progress">
+      <div class="trk-progress-bar"><div class="trk-progress-fill" id="trkProgressFill" style="width:0%"></div></div>
+      <div class="trk-progress-text"><span id="trkProgressText">0/${exList.length} tamamlandı</span><span>${exList.length} egzersiz</span></div>
+    </div>
+
+    <div class="trk-ex-list">`;
+
+  exList.forEach((ex, ei) => {
+    let exHasData = false;
+    let allSetsFilled = true;
+
+    for(let s=0; s<ex.sets; s++){
+      const kg = existing?.[ei]?.[s]?.kg;
+      const reps = existing?.[ei]?.[s]?.reps;
+      if(kg && reps) exHasData = true;
+      else allSetsFilled = false;
+    }
+    if(exHasData && allSetsFilled) completedCount++;
+
+    const cardClass = allSetsFilled && exHasData ? 'completed' : '';
+
+    html += `
+      <div class="trk-ex-card ${cardClass}" id="trkCard_${ei}">
+        <div class="trk-ex-head" onclick="toggleTrkCard(${ei})">
+          <span class="trk-ex-num">${allSetsFilled && exHasData ? '✓' : ei+1}</span>
+          <span class="trk-ex-name">${ex.name}</span>
+          <span class="trk-ex-target">${ex.sets}×${ex.reps}${ex.rpe ? ' · RPE '+ex.rpe : ''}</span>
+          <span class="trk-ex-arrow">▼</span>
+        </div>
+        <div class="trk-ex-body">
+          <div class="trk-sets">`;
+
+    for(let s=0; s<ex.sets; s++){
+      const savedKg = existing?.[ei]?.[s]?.kg || '';
+      const savedReps = existing?.[ei]?.[s]?.reps || '';
+      const prevKg = prevData?.[ei]?.[s]?.kg || '';
+      const prevReps = prevData?.[ei]?.[s]?.reps || '';
+      const isFilled = savedKg && savedReps;
+      const placeholderKg = prevKg ? prevKg : 'kg';
+      const placeholderRep = prevReps ? prevReps : 'rep';
+
+      html += `
+            <div class="trk-set-row ${isFilled?'filled':''}" id="setRow_${ei}_${s}">
+              <div class="trk-set-badge">S${s+1}</div>
+              <input class="trk-set-input" type="number" id="kg_${ei}_${s}"
+                placeholder="${placeholderKg}" step="0.5" value="${savedKg}"
+                inputmode="decimal" onfocus="this.select()" oninput="onSetInput(${ei},${s})">
+              <span class="trk-set-x">x</span>
+              <input class="trk-set-input" type="number" id="reps_${ei}_${s}"
+                placeholder="${placeholderRep}" value="${savedReps}"
+                inputmode="numeric" onfocus="this.select()" oninput="onSetInput(${ei},${s})">
+              <div class="trk-set-check">${isFilled?'✓':'○'}</div>
+            </div>`;
+      if(prevKg && prevReps && !savedKg && !savedReps){
+        html += `<div class="trk-prev-hint">Onceki: ${prevKg}kg x ${prevReps}</div>`;
+      }
+    }
+
+    html += `</div></div></div>`;
+  });
+
+  html += '</div>';
+  document.getElementById('logArea').innerHTML = html;
+
+  updateTrkProgress(completedCount, exList.length);
+
+  // Auto-open first uncompleted exercise
+  for(let i=0; i<exList.length; i++){
+    const card = document.getElementById(`trkCard_${i}`);
+    if(card && !card.classList.contains('completed')){
+      card.classList.add('open','active-card');
+      break;
+    }
+  }
+}
+
+function findPrevWorkout(day, month, currentWeek){
+  const saved = getData('workouts', {});
+  for(let w = parseInt(currentWeek)-1; w >= 1; w--){
+    const k = `w${w}_${month}_${day}`;
+    if(saved[k]) return k;
+  }
+  return null;
+}
+
+function toggleTrkCard(ei){
+  const card = document.getElementById(`trkCard_${ei}`);
+  if(!card) return;
+  const wasOpen = card.classList.contains('open');
+  document.querySelectorAll('.trk-ex-card').forEach(c => c.classList.remove('open','active-card'));
+  if(!wasOpen){
+    card.classList.add('open','active-card');
+    setTimeout(()=> card.scrollIntoView({behavior:'smooth',block:'nearest'}), 100);
+  }
+}
+
+function onSetInput(ei, si){
+  const kg = document.getElementById(`kg_${ei}_${si}`).value;
+  const reps = document.getElementById(`reps_${ei}_${si}`).value;
+  const row = document.getElementById(`setRow_${ei}_${si}`);
+  const isFilled = kg && reps;
+
+  if(row){
+    row.classList.toggle('filled', isFilled);
+    const check = row.querySelector('.trk-set-check');
+    if(check) check.textContent = isFilled ? '✓' : '○';
+  }
+  updateExerciseCompletion(ei);
+}
+
+function updateExerciseCompletion(ei){
+  const day = document.getElementById('daySelect').value;
+  const month = document.getElementById('monthSelect').value;
+  const exList = exercises[month]?.[day];
+  if(!exList || !exList[ei]) return;
+
+  const ex = exList[ei];
+  let allFilled = true, anyFilled = false;
+
+  for(let s=0; s<ex.sets; s++){
+    const kg = document.getElementById(`kg_${ei}_${s}`)?.value;
+    const reps = document.getElementById(`reps_${ei}_${s}`)?.value;
+    if(kg && reps) anyFilled = true;
+    else allFilled = false;
+  }
+
+  const card = document.getElementById(`trkCard_${ei}`);
+  if(card){
+    card.classList.toggle('completed', allFilled && anyFilled);
+    const num = card.querySelector('.trk-ex-num');
+    if(num) num.textContent = (allFilled && anyFilled) ? '✓' : (ei+1);
+  }
+
+  let completed = 0;
+  exList.forEach((_,i) => {
+    const c = document.getElementById(`trkCard_${i}`);
+    if(c?.classList.contains('completed')) completed++;
+  });
+  updateTrkProgress(completed, exList.length);
+}
+
+function updateTrkProgress(done, total){
+  const fill = document.getElementById('trkProgressFill');
+  const text = document.getElementById('trkProgressText');
+  if(fill) fill.style.width = `${(done/total)*100}%`;
+  if(text) text.textContent = `${done}/${total} tamamlandı`;
+}
+
+// ═══════ SAVE WORKOUT ═══════
+function saveWorkout(){
+  const day = document.getElementById('daySelect').value;
+  const month = document.getElementById('monthSelect').value;
+  const week = document.getElementById('weekSelect').value;
+  const exList = exercises[month]?.[day] || [];
+  const saved = getData('workouts', {});
+  const key = `w${week}_${month}_${day}`;
+  const data = {};
+
+  exList.forEach((ex, ei) => {
+    data[ei] = {};
+    for(let s=0; s<ex.sets; s++){
+      const kg = document.getElementById(`kg_${ei}_${s}`).value;
+      const reps = document.getElementById(`reps_${ei}_${s}`).value;
+      if(kg || reps) data[ei][s] = {kg: kg||'', reps: reps||''};
+    }
+  });
+
+  saved[key] = data;
+  saved[`${key}_meta`] = {day, month, week, date: new Date().toLocaleDateString('tr-TR'), timestamp: Date.now()};
+  setData('workouts', saved);
+  showToast('Kaydedildi!');
+}
+
+// ═══════ RENDER HISTORY ═══════
+function renderHistory(){
+  const filter = document.getElementById('histFilter').value;
+  const saved = getData('workouts', {});
+  const entries = [];
+
+  Object.keys(saved).forEach(k => {
+    if(k.endsWith('_meta')){
+      const meta = saved[k];
+      const dataKey = k.replace('_meta','');
+      if(filter === 'all' || meta.day === filter){
+        entries.push({key: dataKey, ...meta, data: saved[dataKey]});
+      }
+    }
+  });
+
+  entries.sort((a,b) => (b.timestamp||0) - (a.timestamp||0));
+
+  if(!entries.length){
+    document.getElementById('historyArea').innerHTML = '<div class="empty-state"><span>📋</span>Henüz kayıt yok. Antrenmanını kaydet, burada görünsün.</div>';
+    return;
+  }
+
+  let html = '';
+  entries.forEach(e => {
+    const exList = exercises[e.month]?.[e.day] || [];
+    html += `<div class="history-entry">
+      <div class="hist-header">
+        <span class="hist-date">${e.date} — Hafta ${e.week}</span>
+        <span class="hist-day">${dayLabels[e.day] || e.day}</span>
+      </div>
+      <div class="hist-exercises">`;
+    exList.forEach((ex, ei) => {
+      const setData = e.data?.[ei];
+      if(!setData) return;
+      const sets = Object.values(setData).filter(s => s.kg || s.reps).map(s => `${s.kg||'?'}kg×${s.reps||'?'}`).join(', ');
+      if(sets) html += `<div class="hist-row"><span class="hist-ex">${ex.name}</span><span class="hist-sets">${sets}</span></div>`;
+    });
+    html += '</div></div>';
+  });
+  document.getElementById('historyArea').innerHTML = html;
+}
+
+// ═══════ BODY LOG ═══════
+function saveBody(){
+  const week = document.getElementById('bodyWeekSelect').value;
+  const body = getData('bodyLog', {});
+  body[`w${week}`] = {
+    weight: document.getElementById('bodyWeight').value,
+    hip: document.getElementById('bodyHip').value,
+    waist: document.getElementById('bodyWaist').value,
+    leg: document.getElementById('bodyLeg').value,
+    arm: document.getElementById('bodyArm').value,
+    chest: document.getElementById('bodyChest').value,
+    date: new Date().toLocaleDateString('tr-TR')
+  };
+  setData('bodyLog', body);
+  showToast('Ölçümler kaydedildi!');
+  renderBodyHistory();
+}
+
+function renderBodyHistory(){
+  const body = getData('bodyLog', {});
+  const weeks = Object.keys(body).sort((a,b) => parseInt(a.slice(1)) - parseInt(b.slice(1)));
+  const container = document.getElementById('bodyHistory');
+  if(!weeks.length){
+    container.innerHTML = '<div class="empty-state"><span>📏</span>Henüz ölçüm yok.</div>';
+    return;
+  }
+
+  const isMobile = window.innerWidth <= 768;
+
+  if(!isMobile){
+    let html = '<div style="overflow-x:auto;margin-top:20px;border-radius:var(--radius);border:1px solid var(--border)"><table class="log-table"><thead><tr><th>Hafta</th><th>Kilo</th><th>Kalça</th><th>Bel</th><th>Bacak</th><th>Kol</th><th>Göğüs</th><th>Tarih</th></tr></thead><tbody>';
+    weeks.forEach(w => {
+      const d = body[w];
+      html += `<tr><td>Hafta ${w.slice(1)}</td><td>${d.weight||'-'}</td><td>${d.hip||'-'}</td><td>${d.waist||'-'}</td><td>${d.leg||'-'}</td><td>${d.arm||'-'}</td><td>${d.chest||'-'}</td><td style="color:var(--text3);font-size:12px">${d.date||''}</td></tr>`;
+    });
+    html += '</tbody></table></div>';
+    container.innerHTML = html;
+    return;
+  }
+
+  // Mobile: card-based history
+  let html = '<div style="margin-top:20px"><div style="font-size:12px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:1px;font-family:\'JetBrains Mono\',monospace;margin-bottom:10px">Geçmiş Ölçümler</div>';
+
+  const fields = [
+    {key:'weight',label:'Kilo',unit:'kg',icon:'⚖️'},
+    {key:'hip',label:'Kalça',unit:'cm',icon:'🍑'},
+    {key:'waist',label:'Bel',unit:'cm',icon:'📏'},
+    {key:'leg',label:'Bacak',unit:'cm',icon:'🦵'},
+    {key:'arm',label:'Kol',unit:'cm',icon:'💪'},
+    {key:'chest',label:'Göğüs',unit:'cm',icon:'👗'}
+  ];
+
+  weeks.slice().reverse().forEach((w, idx) => {
+    const d = body[w];
+    const prevW = idx < weeks.length - 1 ? weeks[weeks.length - 2 - idx] : null;
+    const prev = prevW ? body[prevW] : null;
+
+    html += `<div class="body-history-card">
+      <div class="bh-week">Hafta ${w.slice(1)} <span class="bh-date">${d.date||''}</span></div>
+      <div class="bh-grid">`;
+
+    fields.forEach(f => {
+      const val = d[f.key];
+      if(!val) return;
+      let diffHtml = '';
+      if(prev && prev[f.key]){
+        const diff = (parseFloat(val) - parseFloat(prev[f.key])).toFixed(1);
+        if(diff > 0) diffHtml = `<span class="bh-diff up">+${diff}</span>`;
+        else if(diff < 0) diffHtml = `<span class="bh-diff down">${diff}</span>`;
+      }
+      html += `<div class="bh-item">
+        <div class="bh-val">${val}${diffHtml}</div>
+        <div class="bh-label">${f.label}</div>
+      </div>`;
+    });
+
+    html += '</div></div>';
+  });
+
+  html += '</div>';
+  container.innerHTML = html;
+}
+
+// ═══════ STATS ═══════
+function renderStats(){
+  const saved = getData('workouts', {});
+  const body = getData('bodyLog', {});
+
+  const totalWorkouts = Object.keys(saved).filter(k => k.endsWith('_meta')).length;
+  const dayCount = {};
+  Object.keys(saved).filter(k=>k.endsWith('_meta')).forEach(k=>{
+    const d = saved[k].day;
+    dayCount[d] = (dayCount[d]||0)+1;
+  });
+
+  const prs = {};
+  const mainLifts = ['Hip Thrust','Squat','RDL','Deadlift','Row','Press'];
+
+  Object.keys(saved).forEach(key => {
+    if(key.endsWith('_meta')) return;
+    const meta = saved[key+'_meta'];
+    if(!meta) return;
+    const exList = exercises[meta.month]?.[meta.day] || [];
+    const data = saved[key];
+    exList.forEach((ex, ei) => {
+      const matchLift = mainLifts.find(l => ex.name.includes(l));
+      if(!matchLift || !data?.[ei]) return;
+      Object.values(data[ei]).forEach(s => {
+        const kg = parseFloat(s.kg);
+        if(kg && (!prs[matchLift] || kg > prs[matchLift])){
+          prs[matchLift] = kg;
+        }
+      });
+    });
+  });
+
+  const bWeeks = Object.keys(body).sort((a,b)=>parseInt(a.slice(1))-parseInt(b.slice(1)));
+  let weightChange = '', hipChange = '', waistChange = '';
+  if(bWeeks.length >= 2){
+    const first = body[bWeeks[0]];
+    const last = body[bWeeks[bWeeks.length-1]];
+    const fw = parseFloat(first.weight), lw = parseFloat(last.weight);
+    const fh = parseFloat(first.hip), lh = parseFloat(last.hip);
+    const fwa = parseFloat(first.waist), lwa = parseFloat(last.waist);
+    if(fw && lw) weightChange = (lw - fw).toFixed(1);
+    if(fh && lh) hipChange = (lh - fh).toFixed(1);
+    if(fwa && lwa) waistChange = (lwa - fwa).toFixed(1);
+  }
+
+  let html = '<div class="stats-grid">';
+  html += `<div class="stat-card"><div class="stat-val">${totalWorkouts}</div><div class="stat-label">Toplam Antrenman</div></div>`;
+  if(weightChange){
+    const cls = parseFloat(weightChange) > 0 ? 'up' : 'down';
+    html += `<div class="stat-card ${cls}"><div class="stat-val">${weightChange > 0 ? '+' : ''}${weightChange} kg</div><div class="stat-label">Kilo Değişimi</div></div>`;
+  }
+  if(hipChange){
+    const cls = parseFloat(hipChange) > 0 ? 'up' : 'down';
+    html += `<div class="stat-card ${cls}"><div class="stat-val">${hipChange > 0 ? '+' : ''}${hipChange} cm</div><div class="stat-label">Kalça Değişimi</div></div>`;
+  }
+  if(waistChange){
+    const cls = parseFloat(waistChange) < 0 ? 'up' : 'down';
+    html += `<div class="stat-card ${cls}"><div class="stat-val">${waistChange > 0 ? '+' : ''}${waistChange} cm</div><div class="stat-label">Bel Değişimi</div></div>`;
+  }
+  html += '</div>';
+
+  if(Object.keys(prs).length){
+    html += '<h3 style="margin-top:24px">Kişisel Rekorlar (PR)</h3><div class="stats-grid">';
+    Object.entries(prs).forEach(([lift, kg]) => {
+      html += `<div class="stat-card"><div class="stat-val">${kg} kg</div><div class="stat-label">${lift}</div></div>`;
+    });
+    html += '</div>';
+  }
+
+  if(Object.keys(dayCount).length){
+    html += '<h3 style="margin-top:24px">Gün Dağılımı</h3><div class="stats-grid">';
+    Object.entries(dayCount).forEach(([d, c]) => {
+      html += `<div class="stat-card"><div class="stat-val">${c}</div><div class="stat-label">${dayLabels[d]||d}</div></div>`;
+    });
+    html += '</div>';
+  }
+
+  if(!totalWorkouts) html = '<div class="empty-state"><span>📊</span>Antrenman kaydettikçe istatistiklerin burada görünecek.</div>';
+
+  document.getElementById('statsArea').innerHTML = html;
+}
+
+// ═══════ TABS ═══════
+function switchTab(tab){
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  document.getElementById('tab-'+tab).classList.add('active');
+  event.target.classList.add('active');
+  if(tab==='history') renderHistory();
+  if(tab==='body') renderBodyHistory();
+  if(tab==='stats') renderStats();
+
+  // Only show floating bar on log tab (mobile)
+  const trkBar = document.getElementById('trkFloatingBar');
+  if(trkBar && window.innerWidth <= 768){
+    trkBar.style.display = tab === 'log' ? 'grid' : 'none';
+  }
+}
+
+// ═══════ UTILS ═══════
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2000);
+}
+
+function clearHistory(){
+  if(confirm('Tüm antrenman geçmişi silinecek. Emin misin?')){
+    localStorage.removeItem('booty_workouts');
+    localStorage.removeItem('booty_bodyLog');
+    renderHistory();
+    showToast('Geçmiş temizlendi');
+  }
+}
+
+// ═══════ EXERCISE GIF MAP (Doğrulanmış URL'ler) ═══════
+const exerciseGifs = {
+  // fitnessprogramer.com — HTTP 200 doğrulanmış
+  "Hip Thrust":"https://fitnessprogramer.com/wp-content/uploads/2021/02/Barbell-Hip-Thrust.gif",
+  "Romanian Deadlift":"https://fitnessprogramer.com/wp-content/uploads/2021/02/Barbell-Romanian-Deadlift.gif",
+  "RDL":"https://fitnessprogramer.com/wp-content/uploads/2021/02/Barbell-Romanian-Deadlift.gif",
+  "Cable Pull-Through":"https://fitnessprogramer.com/wp-content/uploads/2021/06/Cable-Pull-Through.gif",
+  "Lying Leg Curl":"https://fitnessprogramer.com/wp-content/uploads/2022/05/Lying-leg-curl.gif",
+  "Leg Curl":"https://fitnessprogramer.com/wp-content/uploads/2021/02/Leg-Curl.gif",
+  "Barbell Squat":"https://fitnessprogramer.com/wp-content/uploads/2021/02/BARBELL-SQUAT.gif",
+  "Lat Pulldown":"https://fitnessprogramer.com/wp-content/uploads/2021/02/Lat-Pulldown.gif",
+  "Pulldown":"https://fitnessprogramer.com/wp-content/uploads/2021/02/Lat-Pulldown.gif",
+  "Seated Cable Row":"https://fitnessprogramer.com/wp-content/uploads/2021/02/Seated-Cable-Row.gif",
+  "Seated Row":"https://fitnessprogramer.com/wp-content/uploads/2021/02/Seated-Cable-Row.gif",
+  "Face Pull":"https://fitnessprogramer.com/wp-content/uploads/2021/02/Face-Pull.gif",
+  "Shoulder Press":"https://fitnessprogramer.com/wp-content/uploads/2021/02/Dumbbell-Shoulder-Press.gif",
+  "Ab Wheel":"https://fitnessprogramer.com/wp-content/uploads/2021/06/Ab-Wheel-Rollout.gif",
+  "Reverse Crunch":"https://fitnessprogramer.com/wp-content/uploads/2021/02/Reverse-Crunch-1.gif",
+  "Arnold Press":"https://fitnessprogramer.com/wp-content/uploads/2021/02/Arnold-Press.gif",
+  "Barbell Row":"https://fitnessprogramer.com/wp-content/uploads/2021/02/Barbell-Bent-Over-Row.gif",
+  "Incline":"https://fitnessprogramer.com/wp-content/uploads/2021/02/Incline-Dumbbell-Press.gif",
+  "Bench Press":"https://fitnessprogramer.com/wp-content/uploads/2021/02/Dumbbell-Press.gif",
+  "Fire Hydrant":"https://fitnessprogramer.com/wp-content/uploads/2021/02/Fire-Hydrant.gif",
+  "Step Up":"https://fitnessprogramer.com/wp-content/uploads/2021/02/Step-up.gif",
+  "Cable Hip Abduction":"https://fitnessprogramer.com/wp-content/uploads/2021/02/Cable-Hip-Abduction.gif",
+  "Plank":"https://fitnessprogramer.com/wp-content/uploads/2021/02/plank.gif",
+  "Walking Lunge":"https://fitnessprogramer.com/wp-content/uploads/2021/02/Dumbbell-Lunge.gif",
+  // exercisedb.dev — API doğrulanmış
+  "Glute Bridge":"https://static.exercisedb.dev/media/qKBpF7I.gif",
+  "Dead Bug":"https://static.exercisedb.dev/media/iny3m5y.gif",
+  "Hanging Leg Raise":"https://static.exercisedb.dev/media/I3tsCnC.gif",
+  "Farmer":"https://static.exercisedb.dev/media/qPEzJjA.gif"
+};
+
+// ═══════ GIF TOGGLE ═══════
+function findGifUrl(name){
+  for(const [key, url] of Object.entries(exerciseGifs)){
+    if(name.includes(key) || key.includes(name)) return url;
+  }
+  return '';
+}
+
+function toggleGif(el){
+  const wrap = el.nextElementSibling;
+  const isOpen = wrap.classList.toggle('open');
+  el.classList.toggle('open', isOpen);
+  el.textContent = isOpen ? '▼ Gizle' : '▶ Hareketi Gör';
+  if(isOpen && !wrap.dataset.loaded){
+    wrap.dataset.loaded = '1';
+    const placeholder = wrap.querySelector('img');
+    const src = placeholder ? placeholder.getAttribute('data-src') : '';
+    if(!src) return;
+    const altText = placeholder ? placeholder.alt : '';
+    wrap.innerHTML = '<div class="gif-loading">Yükleniyor...</div>';
+    var img = new Image();
+    img.onload = function(){
+      wrap.innerHTML = '';
+      img.style.cssText = 'width:100%;max-width:320px;display:block;border-radius:10px;border:1px solid var(--border)';
+      img.alt = altText;
+      wrap.appendChild(img);
+    };
+    img.onerror = function(){
+      var ld = wrap.querySelector('.gif-loading');
+      if(ld) ld.textContent = 'GIF yüklenemedi';
+    };
+    img.src = src;
+  }
+}
+
+// ═══════ AUTO-INJECT GIF TOGGLES ═══════
+function injectGifToggles(){
+  document.querySelectorAll('.exercise').forEach(ex => {
+    const nameEl = ex.querySelector('.ex-name');
+    if(!nameEl) return;
+    const name = nameEl.textContent.trim();
+    const url = findGifUrl(name);
+    if(!url) return;
+    const body = ex.querySelector('.ex-body');
+    if(!body || body.querySelector('.ex-gif-toggle')) return;
+    const toggle = document.createElement('div');
+    toggle.className = 'ex-gif-toggle';
+    toggle.textContent = '▶ Hareketi Gör';
+    toggle.onclick = function(){ toggleGif(this); };
+    const wrap = document.createElement('div');
+    wrap.className = 'ex-gif-wrap';
+    wrap.innerHTML = `<img data-src="${url}" alt="${name}">`;
+    body.appendChild(toggle);
+    body.appendChild(wrap);
+  });
+}
+
+// ═══════ REST TIMER ═══════
+let timerInterval = null;
+let timerSeconds = 0;
+let timerRunning = false;
+
+function toggleTimer(){
+  const btn = document.getElementById('trkTimerBtn');
+  if(!btn) return;
+  if(timerRunning){
+    clearInterval(timerInterval);
+    timerRunning = false;
+    timerSeconds = 0;
+    btn.classList.remove('running');
+    btn.innerHTML = '⏱ Dinlenme';
+  } else {
+    timerRunning = true;
+    timerSeconds = 90;
+    btn.classList.add('running');
+    updateTimerDisplay();
+    timerInterval = setInterval(()=>{
+      timerSeconds--;
+      if(timerSeconds <= 0){
+        clearInterval(timerInterval);
+        timerRunning = false;
+        btn.classList.remove('running');
+        btn.innerHTML = '⏱ Dinlenme';
+        showToast('⏱ Dinlenme bitti!');
+        if(navigator.vibrate) navigator.vibrate([200,100,200]);
+      } else {
+        updateTimerDisplay();
+      }
+    }, 1000);
+  }
+}
+
+function updateTimerDisplay(){
+  const btn = document.getElementById('trkTimerBtn');
+  if(!btn) return;
+  const m = Math.floor(timerSeconds/60);
+  const s = timerSeconds%60;
+  btn.innerHTML = `⏱ ${m}:${s.toString().padStart(2,'0')}`;
+}
+
+// ═══════ MOBILE: TODAY VIEW ═══════
+function renderTodayView(){
+  const container = document.getElementById('todayContent');
+  if(!container) return;
+
+  const dayOfWeek = new Date().getDay();
+  const todaySchedule = schedule[dayOfWeek];
+  const week = getCurrentWeek();
+  const monthKey = getCurrentMonthKey();
+  const isTrainingDay = !!todaySchedule;
+
+  let html = '';
+
+  if(todaySchedule){
+    const exList = exercises[monthKey]?.[todaySchedule.day] || [];
+    const colorMap = {rose:'var(--rose)',orange:'var(--orange)',coral:'var(--coral)',blue:'var(--blue)'};
+    const colorVar = colorMap[todaySchedule.color] || 'var(--accent)';
+
+    html += `
+      <div class="today-header">
+        <div>
+          <div style="font-size:12px;color:var(--text3);font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px">
+            Hafta ${week} · ${new Date().toLocaleDateString('tr-TR',{weekday:'long'})}
+          </div>
+          <div class="today-day-badge" style="color:${colorVar}">
+            ${todaySchedule.emoji} ${todaySchedule.label}
+          </div>
+          <div style="font-size:13px;color:var(--text2);margin-top:2px">${todaySchedule.desc}</div>
+        </div>
+      </div>
+
+      <div style="font-size:13px;font-weight:600;color:var(--text2);margin:4px 0 8px;text-transform:uppercase;letter-spacing:1px;font-family:'JetBrains Mono',monospace">
+        ${exList.length} Egzersiz
+      </div>
+
+      <div class="today-ex-list">`;
+
+    exList.forEach((ex) => {
+      html += `
+        <div class="today-ex-card" onclick="this.classList.toggle('expanded')" style="flex-direction:column">
+          <div class="ex-top">
+            <span class="ex-name">${ex.name}</span>
+            <span class="ex-detail">${ex.sets}×${ex.reps}${ex.rpe ? ' · RPE '+ex.rpe : ''}</span>
+          </div>
+        </div>`;
+    });
+
+    html += `</div>
+      <button class="today-log-btn" onclick="goToTracker('${todaySchedule.day}')">
+        📝 Antrenmanı Kaydet
+      </button>`;
+
+  } else {
+    // REST DAY
+    const nextDay = findNextTrainingDay(dayOfWeek);
+    html += `
+      <div class="today-header">
+        <div>
+          <div style="font-size:12px;color:var(--text3);font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px">
+            Hafta ${week} · ${new Date().toLocaleDateString('tr-TR',{weekday:'long'})}
+          </div>
+        </div>
+      </div>
+      <div class="today-rest-card">
+        <h3>😴 Dinlenme Gunu</h3>
+        <p><strong>Recovery & mobilite gunu</strong></p>
+        <p style="margin-top:12px">🚶 20-30 dk yuruyus veya hafif stretching</p>
+        <p>🧘 Foam rolling + mobilite calısması</p>
+        <p>💧 2-3L su, uyku 7-9 saat</p>
+        ${nextDay ? `<p style="margin-top:12px;font-size:12px;color:var(--text3)">Yarın: ${nextDay}</p>` : ''}
+      </div>`;
+  }
+
+  container.innerHTML = html;
+}
+
+function findNextTrainingDay(currentDay){
+  for(let i=1; i<=7; i++){
+    const next = (currentDay + i) % 7;
+    if(schedule[next]) return schedule[next].label;
+  }
+  return '';
+}
+
+function goToTracker(day){
+  const daySelect = document.getElementById('daySelect');
+  if(daySelect) daySelect.value = day;
+
+  const monthKey = getCurrentMonthKey();
+  const monthSelect = document.getElementById('monthSelect');
+  if(monthSelect) monthSelect.value = monthKey;
+
+  const weekSelect = document.getElementById('weekSelect');
+  if(weekSelect) weekSelect.value = getCurrentWeek();
+
+  switchView('tracker');
+  setTimeout(()=> renderLog(), 50);
+}
+
+// ═══════ MOBILE: VIEW SWITCHING ═══════
+function switchView(view){
+  if(window.innerWidth > 768) return;
+
+  closeSidebar();
+
+  // Clear all show-section classes and inline display overrides
+  const allSections = ['today-section','nutrition','tracker','program','notes','supps'];
+  allSections.forEach(id => {
+    const el = document.getElementById(id);
+    if(el){
+      el.classList.remove('show-section');
+      el.style.removeProperty('display');
+    }
+  });
+
+  // Show target section via CSS class
+  const viewMap = {today:'today-section', nutrition:'nutrition', tracker:'tracker'};
+  const targetId = viewMap[view];
+  if(targetId){
+    const target = document.getElementById(targetId);
+    if(target) target.classList.add('show-section');
+  }
+
+  // Update bottom nav active state
+  document.querySelectorAll('.bottom-nav-item').forEach(b => b.classList.remove('active'));
+  const btn = document.querySelector(`.bottom-nav-item[data-view="${view}"]`);
+  if(btn) btn.classList.add('active');
+
+  window.scrollTo({top:0,behavior:'smooth'});
+
+  // FAB: hide on tracker, show on other views
+  const fab = document.querySelector('.fab');
+  if(fab) fab.style.display = view === 'tracker' ? 'none' : '';
+
+  // Floating bar: show only on tracker
+  const trkBar = document.getElementById('trkFloatingBar');
+  if(trkBar) trkBar.style.display = view === 'tracker' ? 'grid' : 'none';
+}
+
+// ═══════ MOBILE: SIDEBAR ═══════
+function toggleSidebar(){
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('sidebarOverlay');
+  if(!sidebar || !overlay) return;
+  const isOpen = sidebar.classList.contains('open');
+  if(isOpen){
+    closeSidebar();
+  } else {
+    sidebar.classList.add('open');
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+}
+
+function closeSidebar(){
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('sidebarOverlay');
+  if(sidebar) sidebar.classList.remove('open');
+  if(overlay) overlay.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function openRefSection(sectionId){
+  closeSidebar();
+
+  if(window.innerWidth <= 768){
+    // Clear all sections via CSS class (no inline styles)
+    const allSections = ['today-section','nutrition','tracker','program','notes','supps'];
+    allSections.forEach(id => {
+      const el = document.getElementById(id);
+      if(el){
+        el.classList.remove('show-section');
+        el.style.removeProperty('display');
+      }
+    });
+
+    const target = document.getElementById(sectionId);
+    if(target){
+      target.classList.add('show-section');
+      const container = target.querySelector('.container');
+      if(container && !container.querySelector('.ref-back-btn')){
+        const btn = document.createElement('button');
+        btn.className = 'ref-back-btn';
+        btn.innerHTML = '← Bugune Don';
+        btn.onclick = function(){ switchView('today'); };
+        container.insertBefore(btn, container.firstChild);
+      }
+      setTimeout(() => window.scrollTo({top:0,behavior:'smooth'}), 100);
+    }
+
+    // Hide FAB and floating bar
+    const fab = document.querySelector('.fab');
+    if(fab) fab.style.display = '';
+    const trkBar = document.getElementById('trkFloatingBar');
+    if(trkBar) trkBar.style.display = 'none';
+
+    document.querySelectorAll('.bottom-nav-item').forEach(b => b.classList.remove('active'));
+    document.querySelector('.bottom-nav-item[data-view="library"]')?.classList.add('active');
+  } else {
+    const target = document.getElementById(sectionId);
+    if(target) target.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+}
+
+// ═══════ MOBILE: INIT ═══════
+function initMobile(){
+  const dateEl = document.getElementById('topbarDate');
+  if(dateEl) dateEl.textContent = new Date().toLocaleDateString('tr-TR',{day:'numeric',month:'short'});
+
+  const sws = document.getElementById('sidebarWeekSelect');
+  if(sws){
+    for(let i=1;i<=12;i++) sws.innerHTML += `<option value="${i}" ${i===getCurrentWeek()?'selected':''}>Hafta ${i}</option>`;
+  }
+
+  updateMonthDisplay();
+  renderTodayView();
+
+  if(window.innerWidth <= 768){
+    switchView('today');
+  }
+}
+
+initMobile();
+init();
+injectGifToggles();
+</script>
+
+</body>
+</html>
